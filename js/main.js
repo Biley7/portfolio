@@ -69,100 +69,38 @@
 
   if (stage && !reduce) initSnow();
 
-  /* ---------------------------------------------------------
-     Music toggle. Off by default (browsers block autoplay).
-     The choice is remembered. If the saved choice is "on" and the
-     browser blocks autoplay, music starts on the first tap or key.
-     Volume fades over 600ms. Works with or without GSAP.
-     --------------------------------------------------------- */
-  function initMusic() {
-    var btn = document.getElementById("musicBtn");
-    var audio = document.getElementById("theme");
-    var label = document.getElementById("musicText");
-    if (!btn || !audio) return;
-
-    var KEY = "bs-music", MAX = 0.5, FADE = 600;
-    var want = false, fadeTimer = 0, unavailable = false;
-
-    function save(v) { try { localStorage.setItem(KEY, v ? "on" : "off"); } catch (e) {} }
-    function saved() { try { return localStorage.getItem(KEY) === "on"; } catch (e) { return false; } }
-
-    function ui() {
-      if (unavailable) return;
-      btn.setAttribute("aria-pressed", want ? "true" : "false");
-      btn.setAttribute("aria-label", want ? "Turn music off" : "Turn music on");
-      if (label) label.textContent = want ? "Music on" : "Music off";
-    }
-    function playing(p) { btn.classList.toggle("is-playing", p); }
-
-    // Timer based (not requestAnimationFrame) so a fade still completes in a background tab.
-    function fade(to, done) {
-      clearInterval(fadeTimer);
-      var from = audio.volume, t0 = Date.now();
-      fadeTimer = setInterval(function () {
-        var k = Math.min(1, (Date.now() - t0) / FADE);
-        audio.volume = from + (to - from) * k;
-        if (k >= 1) { clearInterval(fadeTimer); if (done) done(); }
-      }, 30);
-    }
-
-    function giveUp() {
-      unavailable = true; want = false; playing(false);
-      btn.disabled = true;
-      btn.setAttribute("aria-pressed", "false");
-      btn.setAttribute("aria-label", "Music unavailable: audio file not found");
-      btn.title = "assets/audio/theme.mp3 was not found";
-      if (label) label.textContent = "Music n/a";
-    }
-
-    function start(fromRestore) {
-      want = true; ui();
-      audio.volume = 0;
-      var pr;
-      try { pr = audio.play(); } catch (e) { giveUp(); return; }
-      if (pr && pr.then) {
-        pr.then(function () {
-          if (!want) { audio.pause(); return; }
-          playing(true); fade(MAX);
-        }).catch(function (err) {
-          if (err && err.name === "NotAllowedError") {
-            if (fromRestore) armFirstGesture();     // keep the choice, wait for a tap
-            else { want = false; ui(); }
-          } else if (err && err.name === "AbortError") {
-            /* interrupted by a quick toggle: ignore */
-          } else {
-            giveUp();
-          }
-        });
-      } else { playing(true); fade(MAX); }
-    }
-
-    function stop() {
-      want = false; ui();
-      fade(0, function () { audio.pause(); playing(false); });
-    }
-
-    function armFirstGesture() {
-      function go(e) {
-        if (btn.contains(e.target)) return;
-        removeEventListener("pointerdown", go, true);
-        removeEventListener("keydown", go, true);
-        if (want && audio.paused) start(false);
+  /* Project tags: fallback art if the GitHub preview image fails,
+     and a small pointer tilt on desktop. */
+  (function () {
+    var tags = [].slice.call(document.querySelectorAll(".tag"));
+    var tilt = !reduce && matchMedia("(hover: hover) and (pointer: fine)").matches;
+    tags.forEach(function (tag) {
+      var img = tag.querySelector(".tag-media img");
+      var fb = tag.querySelector(".tag-fallback");
+      function fail() { tag.classList.add("is-fallback"); if (fb) fb.hidden = false; }
+      if (img) {
+        img.addEventListener("error", fail);
+        if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) fail();
       }
-      addEventListener("pointerdown", go, true);
-      addEventListener("keydown", go, true);
-    }
-
-    audio.addEventListener("error", function () { if (audio.error && audio.error.code) giveUp(); });
-    btn.addEventListener("click", function () {
-      if (unavailable) return;
-      if (want) { stop(); save(false); } else { start(false); save(true); }
+      if (!tilt) return;
+      var raf = 0, nx = 0, ny = 0;
+      tag.addEventListener("pointermove", function (e) {
+        var r = tag.getBoundingClientRect();
+        nx = (e.clientX - r.left) / r.width - 0.5;
+        ny = (e.clientY - r.top) / r.height - 0.5;
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          tag.style.setProperty("--ry", (nx * 8).toFixed(2) + "deg");
+          tag.style.setProperty("--rx", (-ny * 6).toFixed(2) + "deg");
+        });
+      });
+      tag.addEventListener("pointerleave", function () {
+        tag.style.removeProperty("--rx");
+        tag.style.removeProperty("--ry");
+      });
     });
-
-    ui();
-    if (saved()) start(true);
-  }
-  initMusic();
+  })();
 
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
@@ -305,39 +243,6 @@
   }
   initRail();
 
-  /* Project tags: fallback art if the GitHub preview image fails,
-     and a small pointer tilt on desktop. */
-  (function () {
-    var tags = [].slice.call(document.querySelectorAll(".tag"));
-    var tilt = !reduce && matchMedia("(hover: hover) and (pointer: fine)").matches;
-    tags.forEach(function (tag) {
-      var img = tag.querySelector(".tag-media img");
-      var fb = tag.querySelector(".tag-fallback");
-      function fail() { tag.classList.add("is-fallback"); if (fb) fb.hidden = false; }
-      if (img) {
-        img.addEventListener("error", fail);
-        if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) fail();
-      }
-      if (!tilt) return;
-      var raf = 0, nx = 0, ny = 0;
-      tag.addEventListener("pointermove", function (e) {
-        var r = tag.getBoundingClientRect();
-        nx = (e.clientX - r.left) / r.width - 0.5;
-        ny = (e.clientY - r.top) / r.height - 0.5;
-        if (raf) return;
-        raf = requestAnimationFrame(function () {
-          raf = 0;
-          tag.style.setProperty("--ry", (nx * 8).toFixed(2) + "deg");
-          tag.style.setProperty("--rx", (-ny * 6).toFixed(2) + "deg");
-        });
-      });
-      tag.addEventListener("pointerleave", function () {
-        tag.style.removeProperty("--rx");
-        tag.style.removeProperty("--ry");
-      });
-    });
-  })();
-
   if (reduce) return;       // everything below is motion
 
   /* ---------------------------------------------------------
@@ -363,7 +268,7 @@
   [
     ["#about", ".sec-head, .about-body"],
     ["#skills", ".sec-head, .skill-row"],
-    ["#projects", ".sec-head, .tag-wrap, .edit-note"],
+    ["#projects", ".sec-head, .tag-wrap"],
     ["#contact", ".sec-head, .contact-body, .strip"]
   ].forEach(function (pair) {
     var sec = document.querySelector(pair[0]);
