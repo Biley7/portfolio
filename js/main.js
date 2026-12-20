@@ -102,6 +102,153 @@
     });
   })();
 
+  /* ---------------------------------------------------------
+     Music: an ambient loop synthesized with the Web Audio API.
+     A low drone a fifth apart, sparse bells on a random walk
+     over a pentatonic scale, and quiet filtered-noise wind.
+     Off by default and started only from a click. The choice
+     is remembered; if it was "on", the next click anywhere
+     starts it. Fades run on the audio clock, so they finish
+     in a background tab.
+     --------------------------------------------------------- */
+  function initMusic() {
+    var btn = document.getElementById("musicBtn");
+    var label = document.getElementById("musicText");
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!btn || !AC) return;
+    btn.hidden = false;
+
+    var KEY = "bs-music", LEVEL = 0.25, FADE = 0.6;
+    // D major pentatonic, D4 to F#5
+    var SCALE = [293.66, 329.63, 369.99, 440.0, 493.88, 587.33, 659.25, 739.99];
+    var ctx = null, master = null, bellBus = null, on = false, step = 3, bellTimer = 0, offTimer = 0;
+
+    function save(v) { try { localStorage.setItem(KEY, v ? "on" : "off"); } catch (e) {} }
+    function saved() { try { return localStorage.getItem(KEY) === "on"; } catch (e) { return false; } }
+    function ui() {
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.setAttribute("aria-label", on ? "Turn music off" : "Turn music on");
+      if (label) label.textContent = on ? "Music on" : "Music off";
+      btn.classList.toggle("is-playing", on && !!ctx && ctx.state === "running");
+    }
+
+    function build() {
+      ctx = new AC();
+      ctx.onstatechange = ui;
+      master = ctx.createGain();
+      master.gain.value = 0;
+      master.connect(ctx.destination);
+      var t = ctx.currentTime;
+
+      // drone: D2 and A2, low-pass filtered, slow LFO on its volume
+      var droneLP = ctx.createBiquadFilter();
+      droneLP.type = "lowpass"; droneLP.frequency.value = 520; droneLP.Q.value = 0.5;
+      var drone = ctx.createGain();
+      drone.gain.value = 0.16;
+      [[73.42, "triangle", 0.6], [110.0, "sine", 0.45]].forEach(function (d) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = d[1]; o.frequency.value = d[0]; g.gain.value = d[2];
+        o.connect(g); g.connect(droneLP); o.start(t);
+      });
+      droneLP.connect(drone); drone.connect(master);
+      var lfo = ctx.createOscillator(), lfoAmt = ctx.createGain();
+      lfo.frequency.value = 0.07; lfoAmt.gain.value = 0.06;
+      lfo.connect(lfoAmt); lfoAmt.connect(drone.gain); lfo.start(t);
+
+      // wind: looped white noise through a band-pass whose centre drifts
+      var n = ctx.sampleRate * 3, buf = ctx.createBuffer(1, n, ctx.sampleRate), ch = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) ch[i] = Math.random() * 2 - 1;
+      var noise = ctx.createBufferSource();
+      noise.buffer = buf; noise.loop = true;
+      var bp = ctx.createBiquadFilter();
+      bp.type = "bandpass"; bp.frequency.value = 700; bp.Q.value = 0.8;
+      var wind = ctx.createGain();
+      wind.gain.value = 0.035;
+      var wLfo = ctx.createOscillator(), wAmt = ctx.createGain();
+      wLfo.frequency.value = 0.05; wAmt.gain.value = 350;
+      wLfo.connect(wAmt); wAmt.connect(bp.frequency);
+      noise.connect(bp); bp.connect(wind); wind.connect(master);
+      noise.start(t); wLfo.start(t);
+
+      // bells pass through a soft feedback echo
+      bellBus = ctx.createGain();
+      var echo = ctx.createDelay(2), fb = ctx.createGain(), echoLP = ctx.createBiquadFilter();
+      echo.delayTime.value = 0.42; fb.gain.value = 0.32;
+      echoLP.type = "lowpass"; echoLP.frequency.value = 2200;
+      bellBus.connect(master);
+      bellBus.connect(echo); echo.connect(echoLP); echoLP.connect(fb); fb.connect(echo); echoLP.connect(master);
+    }
+
+    function bell() {
+      // random walk over the scale, so the line is different every time
+      step = Math.max(0, Math.min(SCALE.length - 1, step + Math.round((Math.random() - 0.5) * 4)));
+      var f = SCALE[step], t = ctx.currentTime + 0.02;
+      var dur = 2.2 + Math.random() * 1.6, peak = 0.2 + Math.random() * 0.1;
+      [[1, 1, 1], [2.76, 0.18, 0.45]].forEach(function (p) {   // fundamental plus a faint bell partial
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; o.frequency.value = f * p[0];
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(peak * p[1], t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur * p[2]);
+        o.connect(g); g.connect(bellBus);
+        o.start(t); o.stop(t + dur + 0.1);
+      });
+    }
+    function scheduleBells() {
+      clearTimeout(bellTimer);
+      bellTimer = setTimeout(function () {
+        if (!on) return;
+        bell();
+        if (Math.random() < 0.25) setTimeout(function () { if (on) bell(); }, 180 + Math.random() * 260);
+        scheduleBells();
+      }, 1400 + Math.random() * 3600);
+    }
+
+    function ramp(to) {
+      var g = master.gain, now = ctx.currentTime;
+      g.cancelScheduledValues(now);
+      g.setValueAtTime(g.value, now);
+      g.linearRampToValueAtTime(to, now + FADE);
+    }
+    function start() {
+      on = true;
+      clearTimeout(offTimer);
+      if (!ctx) build();
+      var r = ctx.resume();
+      if (r && r.then) r.then(ui, ui);
+      ramp(LEVEL);
+      scheduleBells();
+      ui();
+    }
+    function stop() {
+      on = false;
+      clearTimeout(bellTimer);
+      if (ctx) {
+        ramp(0);
+        clearTimeout(offTimer);
+        offTimer = setTimeout(function () {
+          if (on) return;
+          var r = ctx.suspend();
+          if (r && r.then) r.then(ui, ui);
+        }, FADE * 1000 + 80);
+      }
+      ui();
+    }
+
+    btn.addEventListener("click", function () {
+      if (on) { stop(); save(false); } else { start(); save(true); }
+    });
+    ui();
+    if (saved()) {
+      var go = function (e) {
+        removeEventListener("click", go, true);
+        if (!on && !btn.contains(e.target)) start();
+      };
+      addEventListener("click", go, true);
+    }
+  }
+  initMusic();
+
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
 

@@ -9,17 +9,18 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://biley7.github.io/biley7-portfolio/">
+<link rel="canonical" href="https://portfolio-eta-ruby-14.vercel.app/">
+<meta property="og:url" content="https://portfolio-eta-ruby-14.vercel.app/">
 <meta property="og:title" content="Binayak Roy — Robotics, IoT and AI, from Darjeeling">
 <meta property="og:description" content="Binayak Roy is a first-year IT student at RCCIIT from Darjeeling. He builds hackathon projects in robotics, IoT and AI.">
-<meta property="og:image" content="https://biley7.github.io/biley7-portfolio/og-image.png">
+<meta property="og:image" content="https://portfolio-eta-ruby-14.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Binayak Roy, Darjeeling. Night ridgelines and a lit Christmas tree.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Binayak Roy — Robotics, IoT and AI, from Darjeeling">
 <meta name="twitter:description" content="Binayak Roy is a first-year IT student at RCCIIT from Darjeeling. He builds hackathon projects in robotics, IoT and AI.">
-<meta name="twitter:image" content="https://biley7.github.io/biley7-portfolio/og-image.png">
+<meta name="twitter:image" content="https://portfolio-eta-ruby-14.vercel.app/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -39,6 +40,10 @@
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Turn music on" hidden>
+    <span class="music-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="music-text label" id="musicText">Music off</span>
+  </button>
 </header>
 
 <!-- Toy-train progress rail. Built and positioned by js/main.js. -->
@@ -661,7 +666,8 @@
       </header>
       <div class="about-body">
         <p class="about-text">I'm Binayak Roy, a first-year IT student at RCCIIT, from Darjeeling. My interests lean toward robotics, IoT and AI. I build hackathon projects, usually against a deadline and with a team.</p>
-        <!-- [EDIT] Confirm year of study. Add one line about home, or a favourite build. -->
+        <p class="about-text about-more">Home is Darjeeling, where the mountains make everything quieter. It is where I think best.</p>
+        <p class="about-text about-more">My favourite build so far is Stupid Code. It parses a codebase with Tree-sitter, maps its call graph and blast radius, then makes you prove you understand each module.</p>
       </div>
     </div>
   </section>
@@ -717,12 +723,13 @@
                 <div class="stamp stamp--berry" aria-hidden="true"><span class="stamp-top">Platform 1</span><span class="stamp-sub">Behavioural finance</span></div>
               </figure>
               <h3 id="tag-01" class="tag-title">StopBucks</h3>
+              <p class="tag-meta label">2026 · Lead Developer</p>
               <p class="tag-line"><span class="label">Problem</span>Expense trackers log spending after the money has gone, and financial literacy fades at a late-night checkout.</p>
               <p class="tag-line"><span class="label">Built</span>A zero-guilt money app for students: a daily safe-to-spend runway, a 48-hour cool-off vault and a 9-level behavioural-finance Dojo.</p>
               <ul class="chips" aria-label="Tech stack"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Framer Motion</li><li>Gemini API</li><li>Vitest</li></ul>
               <p class="tag-links">
-                <a href="https://github.com/Biley7/StopBucks" target="_blank" rel="noopener noreferrer">Code<span aria-hidden="true"> &rarr;</span></a>
-                <a href="https://stop-bucks.vercel.app" target="_blank" rel="noopener noreferrer">Live<span aria-hidden="true"> &rarr;</span></a>
+                <a href="https://github.com/Biley7/StopBucks" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">Code &rarr;</span><span class="vh">StopBucks, source code</span></a>
+                <a href="https://stop-bucks.vercel.app" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">Live &rarr;</span><span class="vh">StopBucks, live site</span></a>
               </p>
             </div>
           </article>
@@ -741,12 +748,13 @@
                 <div class="stamp stamp--train" aria-hidden="true"><span class="stamp-top">Platform 2</span><span class="stamp-sub">Kaya AI Grand Challenge</span></div>
               </figure>
               <h3 id="tag-02" class="tag-title">AEGIS-PROCURE MCP</h3>
+              <p class="tag-meta label">2026 · Lead Developer</p>
               <p class="tag-line"><span class="label">Problem</span>Single-prompt LLM agents guess at missing bid lines and can state an award with confidence they have not earned.</p>
               <p class="tag-line"><span class="label">Built</span>An air-gapped MCP suite for Kaya AI&#x27;s Amber orchestrator. It checks specs and BIM with Z3 and IfcOpenShell, and leaves award sign-off to a human.</p>
               <ul class="chips" aria-label="Tech stack"><li>Python</li><li>FastMCP</li><li>FastAPI</li><li>Z3</li><li>IfcOpenShell</li><li>React + Vite</li></ul>
               <p class="tag-links">
-                <a href="https://github.com/Biley7/Aegis-MCP" target="_blank" rel="noopener noreferrer">Code<span aria-hidden="true"> &rarr;</span></a>
-                <a href="https://youtu.be/rTyGcJ3K-EU" target="_blank" rel="noopener noreferrer">Demo video<span aria-hidden="true"> &rarr;</span></a>
+                <a href="https://github.com/Biley7/Aegis-MCP" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">Code &rarr;</span><span class="vh">AEGIS-PROCURE MCP, source code</span></a>
+                <a href="https://youtu.be/rTyGcJ3K-EU" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">Demo video &rarr;</span><span class="vh">AEGIS-PROCURE MCP, demo video</span></a>
               </p>
             </div>
           </article>
@@ -765,12 +773,13 @@
                 <div class="stamp stamp--berry" aria-hidden="true"><span class="stamp-top">Platform 3</span><span class="stamp-sub">Solana devnet</span></div>
               </figure>
               <h3 id="tag-03" class="tag-title">SolGuard AI</h3>
+              <p class="tag-meta label">2026 · Lead Developer</p>
               <p class="tag-line"><span class="label">Problem</span>Blind signing and mistyped addresses cost irreversible funds on Solana, and an AI agent holding signing power is unsafe.</p>
               <p class="tag-line"><span class="label">Built</span>A plain-English Solana copilot. Gemini only drafts, Ajv checks, a devnet simulation runs, and Phantom signs. Keys never touch the app.</p>
               <ul class="chips" aria-label="Tech stack"><li>JavaScript</li><li>Express</li><li>Vite</li><li>Solana web3.js</li><li>Gemini 2.5 Flash</li><li>Phantom</li></ul>
               <p class="tag-links">
-                <a href="https://github.com/Biley7/solguard-ai." target="_blank" rel="noopener noreferrer">Code<span aria-hidden="true"> &rarr;</span></a>
-                <a href="https://solguard-ai-nu.vercel.app" target="_blank" rel="noopener noreferrer">Live<span aria-hidden="true"> &rarr;</span></a>
+                <a href="https://github.com/Biley7/solguard-ai." target="_blank" rel="noopener noreferrer"><span aria-hidden="true">Code &rarr;</span><span class="vh">SolGuard AI, source code</span></a>
+                <a href="https://solguard-ai-nu.vercel.app" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">Live &rarr;</span><span class="vh">SolGuard AI, live site</span></a>
               </p>
             </div>
           </article>
@@ -789,18 +798,18 @@
                 <div class="stamp stamp--train" aria-hidden="true"><span class="stamp-top">Platform 4</span><span class="stamp-sub">Kiroween 2026</span></div>
               </figure>
               <h3 id="tag-04" class="tag-title">Stupid Code</h3>
+              <p class="tag-meta label">2026 · Lead Developer</p>
               <p class="tag-line"><span class="label">Problem</span>AI coding agents make shipping code easy and understanding it optional.</p>
               <p class="tag-line"><span class="label">Built</span>A code-autopsy tool. It parses repos with Tree-sitter, maps the call graph and blast radius, then quizzes you in Study Mode.</p>
               <ul class="chips" aria-label="Tech stack"><li>Python</li><li>FastAPI</li><li>Tree-sitter</li><li>React + Vite</li><li>React Flow</li><li>Gemini / Ollama</li></ul>
               <p class="tag-links">
-                <a href="https://github.com/Biley7/stupid-code" target="_blank" rel="noopener noreferrer">Code<span aria-hidden="true"> &rarr;</span></a>
-                <a href="https://stupid-code.vercel.app" target="_blank" rel="noopener noreferrer">Live<span aria-hidden="true"> &rarr;</span></a>
+                <a href="https://github.com/Biley7/stupid-code" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">Code &rarr;</span><span class="vh">Stupid Code, source code</span></a>
+                <a href="https://stupid-code.vercel.app" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">Live &rarr;</span><span class="vh">Stupid Code, live site</span></a>
               </p>
             </div>
           </article>
         </li>
       </ol>
-      <!-- [EDIT] Add a year and your role to each project. [EDIT] StopBucks and SolGuard AI list their live URL in the GitHub website field, not in the README. [EDIT] AEGIS-PROCURE has no live site in its README, so its second link goes to the demo video. -->
     </div>
   </section>
 
@@ -829,15 +838,15 @@
         </svg>
       </header>
       <div class="contact-body">
-        <a class="hand-link hand-link--big" href="mailto:roybinayak18@gmail.com">roybinayak18@gmail.com</a>
+        <a class="hand-link hand-link--big" spellcheck="false" translate="no" href="mailto:roybinayak18@gmail.com">roybinayak18@gmail.com</a>
         <ul class="contact-list">
           <li>
             <span class="label">GitHub</span>
-            <a class="hand-link" href="https://github.com/Biley7" target="_blank" rel="noopener noreferrer">github.com/Biley7</a>
+            <a class="hand-link" spellcheck="false" translate="no" href="https://github.com/Biley7" target="_blank" rel="noopener noreferrer">github.com/Biley7</a>
           </li>
           <li>
             <span class="label">LinkedIn</span>
-            <a class="hand-link" href="https://www.linkedin.com/in/binayak-roy-494ba3414/" target="_blank" rel="noopener noreferrer">linkedin.com/in/binayak-roy-494ba3414</a>
+            <a class="hand-link" spellcheck="false" translate="no" href="https://www.linkedin.com/in/binayak-roy-494ba3414/" target="_blank" rel="noopener noreferrer">linkedin.com/in/binayak-roy-494ba3414</a>
           </li>
         </ul>
       </div>

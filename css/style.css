@@ -34,7 +34,7 @@
 
   /* section tones: dark pine at Siliguri, warm dawn paper at Darjeeling */
   --tone-1:var(--pine);
-  --tone-2:color-mix(in srgb, var(--pine) 72%, var(--paper));
+  --tone-2:color-mix(in srgb, var(--pine) 86%, var(--paper));   /* #344F45: gold 5.6:1, mist 7.0:1 */
   --tone-3:color-mix(in srgb, var(--pine) 40%, var(--paper));
   --tone-4:linear-gradient(to bottom, var(--paper) 55%, color-mix(in srgb, var(--alpen) 30%, var(--paper)));
   --ease:cubic-bezier(.22,.61,.36,1);
@@ -70,6 +70,7 @@ h2{font-size:var(--step-3); line-height:1.08}
 }
 .hand{font-family:var(--hand); font-size:clamp(1.5rem, 1.3rem + 1vw, 2rem); line-height:1.1}
 
+.vh{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
 .skip-link{position:absolute; left:var(--pad); top:-80px; z-index:200; background:var(--paper); color:var(--night); padding:10px 14px}
 .skip-link:focus{top:8px}
 
@@ -90,13 +91,13 @@ h2{font-size:var(--step-3); line-height:1.08}
 .grid > *{grid-column:1 / -1}
 
 /* =========================================================
-   Sticky nav (name left, 4 links right)
+   Sticky nav (name left, 4 links right, music far right)
    ========================================================= */
 .nav{
   position:sticky; top:0; z-index:100;
   display:grid;
-  grid-template-columns:1fr;
-  grid-template-areas:"name" "links";
+  grid-template-columns:1fr auto;
+  grid-template-areas:"name music" "links links";
   align-items:center; column-gap:var(--gutter);
   padding:4px calc(var(--pad) + var(--safe-right)) 0 calc(var(--pad) + var(--safe-left));
   background:var(--night); color:var(--paper);
@@ -113,15 +114,37 @@ h2{font-size:var(--step-3); line-height:1.08}
   color:var(--mist);
 }
 .nav-links a:hover{color:var(--alpen)}
+.music-btn{
+  grid-area:music; min-height:var(--tap); min-width:var(--tap); cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:flex-end; gap:10px;
+  color:var(--mist);
+}
+.music-btn[hidden]{display:none}
+.music-btn:hover{color:var(--alpen)}
+.music-btn[aria-pressed="true"]{color:var(--gold)}
+.music-text{display:none}
+.music-icon{display:inline-flex; align-items:flex-end; gap:3px; height:16px}
+.music-icon i{display:block; width:2px; height:16px; background:currentColor; transform-origin:50% 100%}
+.music-icon i:nth-child(1){transform:scaleY(.4)}
+.music-icon i:nth-child(2){transform:scaleY(.9)}
+.music-icon i:nth-child(3){transform:scaleY(.6)}
+.music-icon i:nth-child(4){transform:scaleY(.75)}
+/* equalizer: transform only, runs while sound is actually playing */
+.music-btn.is-playing .music-icon i{animation:eq .9s ease-in-out infinite alternate}
+.music-btn.is-playing .music-icon i:nth-child(2){animation-duration:.7s; animation-delay:-.3s}
+.music-btn.is-playing .music-icon i:nth-child(3){animation-duration:1.1s; animation-delay:-.6s}
+.music-btn.is-playing .music-icon i:nth-child(4){animation-duration:.8s; animation-delay:-.15s}
+@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
 
 @media (min-width:760px){
   :root{--nav-h:60px}
   .nav{
-    grid-template-columns:auto 1fr;
-    grid-template-areas:"name links";
+    grid-template-columns:auto 1fr auto;
+    grid-template-areas:"name links music";
     padding-top:0; min-height:var(--nav-h);
   }
-  .nav-links{justify-content:flex-end; margin-left:0; gap:clamp(18px, 2.4vw, 36px)}
+  .nav-links{justify-content:flex-end; margin-left:0; gap:clamp(18px, 2.4vw, 36px); padding-right:clamp(12px, 2vw, 28px)}
+  .music-text{display:inline}
 }
 @media (max-width:759.98px){ :root{--nav-h:93px; --rail-h:40px} }
 
@@ -136,6 +159,8 @@ h2{font-size:var(--step-3); line-height:1.08}
 /* With JS, fixed tone layers crossfade behind transparent sections. */
 html.has-tone .sec{background:transparent}
 html.has-tone body{background:transparent}
+/* Skills keeps its own solid tone so the tone-2 to tone-3 crossfade never sits behind its gold and mist text. */
+html.has-tone .sec--t2{background:var(--tone-2)}
 .tone{position:fixed; inset:0; z-index:-1; pointer-events:none}
 .tone i{position:absolute; inset:0; display:block}
 .tone i:nth-child(1){background:var(--tone-1)}
@@ -266,10 +291,12 @@ html.has-tone body{background:transparent}
    2. About
    ========================================================= */
 .about-text{font-family:var(--display); font-size:var(--step-2); line-height:1.3; letter-spacing:-.01em; max-width:30ch}
+.about-more{margin-top:clamp(14px,2vw,22px)}
 
 /* =========================================================
    3. Skills
    ========================================================= */
+#skills{font-weight:400}
 .skill-row{
   display:grid; gap:6px clamp(16px,3vw,40px);
   padding:clamp(16px,2.2vw,26px) 0; border-top:1px solid rgba(220,230,232,.28);
@@ -353,6 +380,7 @@ html.has-tone body{background:transparent}
   margin-top:26px; padding-top:14px; font-size:var(--step-2); line-height:1.1;
   border-top:2px dashed color-mix(in srgb, var(--coffee) 40%, transparent);
 }
+.tag-meta{margin-top:6px; color:var(--coffee)}
 .tag-line{margin-top:12px; font-size:var(--step--1); line-height:1.5}
 .tag-line .label{display:block; margin-bottom:2px; color:var(--coffee)}
 .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
@@ -407,7 +435,7 @@ html.has-tone body{background:transparent}
 /* Links written by hand (Caveat) */
 .hand-link{
   font-family:var(--hand); font-weight:500; line-height:1.1; color:var(--night);
-  text-decoration:underline wavy var(--berry); text-decoration-thickness:1.5px; text-underline-offset:6px;
+  text-decoration:underline solid var(--coffee); text-decoration-thickness:1px; text-underline-offset:4px;
   overflow-wrap:anywhere;
 }
 .hand-link:hover{color:var(--berry)}
@@ -516,6 +544,7 @@ html.has-tone body{background:transparent}
 }
 @media (prefers-reduced-motion:reduce){
   .steam path{animation:none; opacity:.45}
+  .music-btn.is-playing .music-icon i{animation:none}
   .train .puff{animation:none; opacity:0}
   .stop-dot::after{transition:none}
 }
