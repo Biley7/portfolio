@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Binayak Roy — Robotics, IoT and AI, from Darjeeling</title>
+<meta name="description" content="Binayak Roy is a first-year IT student at RCCIIT from Darjeeling. He builds hackathon projects in robotics, IoT and AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="tone" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<header class="nav">
+  <a class="nav-name" href="#top">Binayak Roy</a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Turn music on">
+    <span class="music-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="music-text label" id="musicText">Music off</span>
+  </button>
+</header>
+
+<!-- Toy-train progress rail. Built and positioned by js/main.js. -->
+<aside class="rail" aria-label="Journey from Siliguri Junction to Darjeeling" data-tone="dark">
+  <nav class="stops" aria-label="Stations">
+    <a class="stop" href="#about"><span class="stop-dot"></span><span class="stop-name">Siliguri Junction</span></a>
+    <a class="stop" href="#skills"><span class="stop-dot"></span><span class="stop-name">Kurseong</span></a>
+    <a class="stop" href="#projects"><span class="stop-dot"></span><span class="stop-name">Ghum</span></a>
+    <a class="stop" href="#contact"><span class="stop-dot"></span><span class="stop-name">Darjeeling</span></a>
+  </nav>
+  <svg class="rail-svg" aria-hidden="true" focusable="false">
+    <path class="rail-bed"/>
+    <path class="rail-ties"/>
+    <path class="rail-line"/>
+    <g class="train">
+      <circle class="puff" cx="12.5" cy="-8" r="2.6"/>
+      <circle class="puff" cx="12.5" cy="-8" r="2.6"/>
+      <circle class="puff" cx="12.5" cy="-8" r="2.6"/>
+      <rect x="-17" y="-5" width="14" height="10" rx="1.6" fill="#2C5C8F"/>
+      <rect x="-14.5" y="-2.6" width="3.4" height="3" fill="#F6EFE2"/>
+      <rect x="-9" y="-2.6" width="3.4" height="3" fill="#F6EFE2"/>
+      <rect x="-3.4" y="-1" width="2" height="2" fill="#0E1B2C"/>
+      <rect x="-1.6" y="-6" width="6.4" height="12" rx="1.4" fill="#2C5C8F"/>
+      <rect x="3" y="-4.2" width="13.5" height="8.4" rx="2.2" fill="#2C5C8F"/>
+      <rect x="10.8" y="-7.4" width="3.4" height="3.6" rx=".6" fill="#0E1B2C"/>
+      <circle cx="16.4" cy="0" r="1.4" fill="#F6C760"/>
+      <g fill="#0E1B2C"><circle cx="-13" cy="5.4" r="1.5"/><circle cx="-7" cy="5.4" r="1.5"/><circle cx="1" cy="5.4" r="1.5"/><circle cx="8" cy="5.4" r="1.5"/><circle cx="14" cy="5.4" r="1.5"/></g>
+    </g>
+  </svg>
+</aside>
+
+<main id="main">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="tag-art" viewBox="0 0 1200 600">
+        <rect width="1200" height="600" fill="#14352B"/>
+        <circle cx="900" cy="380" r="54" fill="#F6C760"/>
+        <path d="M0 400 L180 300 L300 360 L470 230 L640 340 L780 280 L940 370 L1200 290 L1200 600 L0 600Z" fill="#DCE6E8" opacity=".25"/>
+        <path d="M0 470 C200 400 340 500 560 440 C760 390 900 500 1200 430 L1200 600 L0 600Z" fill="#4F7A3A"/>
+        <path d="M0 530 C240 490 420 570 640 520 C860 470 1000 560 1200 510 L1200 600 L0 600Z" fill="#0E1B2C"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- 1. HERO -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="stage">
+
+      <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <symbol id="pine" viewBox="0 0 40 100" preserveAspectRatio="none">
+            <path d="M20 0 L32 28 L26 28 L36 52 L29 52 L40 80 L22 80 L22 100 L18 100 L18 80 L0 80 L11 52 L4 52 L14 28 L8 28 Z"/>
+          </symbol>
+          <radialGradient id="mistG"><stop offset="0" stop-color="#DCE6E8" stop-opacity=".42"/><stop offset="1" stop-color="#DCE6E8" stop-opacity="0"/></radialGradient>
+          <radialGradient id="glowG"><stop offset="0" stop-color="#F2A07B" stop-opacity=".5"/><stop offset="1" stop-color="#F2A07B" stop-opacity="0"/></radialGradient>
+          <linearGradient id="litG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2A07B" stop-opacity=".85"/><stop offset="1" stop-color="#F6C760" stop-opacity=".85"/></linearGradient>
+        </defs>
+      </svg>
+
+      <div class="sky sky--dusk" aria-hidden="true"></div>
+      <div class="sky sky--dawn" aria-hidden="true"></div>
+      <div class="stars" aria-hidden="true">
+          <i class="g" style="left:45.3%;top:32.9%;--s:1.6px;--d:-2.7s;--t:4.8s"></i>
+          <i style="left:19.6%;top:46.8%;--s:1.6px;--d:-3.8s;--t:4.6s"></i>
+          <i style="left:10.2%;top:18.3%;--s:1.2px;--d:-3.2s;--t:4.9s"></i>
+          <i style="left:63.2%;top:34.9%;--s:1.6px;--d:-5.8s;--t:4.2s"></i>
+          <i style="left:61.3%;top:10.0%;--s:1.2px;--d:-5.0s;--t:2.4s"></i>
+          <i style="left:4.5%;top:51.1%;--s:2px;--d:-0.2s;--t:3.6s"></i>
+          <i style="left:44.2%;top:49.0%;--s:2px;--d:-1.4s;--t:3.1s"></i>
+          <i class="g" style="left:1.5%;top:5.8%;--s:2.6px;--d:-1.7s;--t:5.2s"></i>
+          <i style="left:98.6%;top:48.9%;--s:2.6px;--d:-1.5s;--t:4.5s"></i>
+          <i style="left:51.3%;top:2.7%;--s:2px;--d:-4.6s;--t:3.4s"></i>
+          <i style="left:84.0%;top:23.0%;--s:1.2px;--d:-5.1s;--t:2.2s"></i>
+          <i style="left:21.6%;top:52.9%;--s:1.6px;--d:-2.3s;--t:4.3s"></i>
+          <i style="left:42.1%;top:33.3%;--s:1.2px;--d:-4.7s;--t:3.0s"></i>
+          <i style="left:9.5%;top:20.0%;--s:1.6px;--d:-4.5s;--t:2.6s"></i>
+          <i class="g" style="left:25.1%;top:6.8%;--s:1.2px;--d:-2.8s;--t:3.7s"></i>
+          <i style="left:67.8%;top:11.7%;--s:2px;--d:-1.1s;--t:4.4s"></i>
+          <i style="left:13.8%;top:37.7%;--s:1.2px;--d:-2.4s;--t:5.2s"></i>
+          <i style="left:1.0%;top:50.3%;--s:2px;--d:-1.8s;--t:4.9s"></i>
+          <i style="left:21.6%;top:23.5%;--s:2px;--d:-3.9s;--t:2.5s"></i>
+          <i style="left:98.0%;top:13.2%;--s:1.6px;--d:-0.1s;--t:4.0s"></i>
+          <i style="left:82.4%;top:23.0%;--s:1.2px;--d:-0.5s;--t:3.9s"></i>
+          <i class="g" style="left:24.8%;top:35.3%;--s:1.6px;--d:-3.7s;--t:2.6s"></i>
+          <i style="left:58.6%;top:48.4%;--s:1.2px;--d:-5.2s;--t:2.7s"></i>
+          <i style="left:16.1%;top:52.8%;--s:2px;--d:-1.5s;--t:2.8s"></i>
+          <i style="left:73.5%;top:54.6%;--s:1.2px;--d:-4.1s;--t:3.4s"></i>
+          <i style="left:48.3%;top:5.5%;--s:1.2px;--d:-0.6s;--t:2.3s"></i>
+          <i style="left:95.3%;top:14.6%;--s:2.6px;--d:-2.3s;--t:3.5s"></i>
+          <i style="left:89.7%;top:29.0%;--s:2px;--d:-1.1s;--t:4.4s"></i>
+          <i class="g" style="left:7.7%;top:14.0%;--s:2px;--d:-3.9s;--t:4.0s"></i>
+          <i style="left:8.3%;top:13.1%;--s:1.2px;--d:-4.5s;--t:2.4s"></i>
+          <i style="left:41.3%;top:15.2%;--s:1.2px;--d:-1.1s;--t:3.3s"></i>
+          <i style="left:57.1%;top:8.5%;--s:1.6px;--d:-0.8s;--t:3.6s"></i>
+          <i style="left:33.4%;top:42.8%;--s:2px;--d:-3.5s;--t:2.6s"></i>
+          <i style="left:4.4%;top:2.0%;--s:1.6px;--d:-4.2s;--t:5.1s"></i>
+          <i style="left:3.1%;top:37.3%;--s:1.6px;--d:-0.4s;--t:3.1s"></i>
+          <i class="g" style="left:14.4%;top:5.1%;--s:1.6px;--d:-3.3s;--t:4.4s"></i>
+          <i style="left:89.2%;top:43.0%;--s:2.6px;--d:-0.8s;--t:5.1s"></i>
+          <i style="left:34.5%;top:5.8%;--s:1.6px;--d:-5.4s;--t:4.8s"></i>
+          <i style="left:41.9%;top:46.1%;--s:1.6px;--d:-3.4s;--t:4.1s"></i>
+          <i style="left:38.5%;top:34.2%;--s:2px;--d:-0.4s;--t:2.5s"></i>
+          <i style="left:12.3%;top:15.7%;--s:1.6px;--d:-4.4s;--t:3.4s"></i>
+          <i style="left:73.0%;top:34.1%;--s:1.6px;--d:-2.8s;--t:3.8s"></i>
+          <i class="g" style="left:51.8%;top:30.3%;--s:1.6px;--d:-3.6s;--t:3.6s"></i>
+          <i style="left:23.6%;top:40.8%;--s:1.6px;--d:-4.7s;--t:4.2s"></i>
+          <i style="left:48.7%;top:52.1%;--s:1.6px;--d:-1.8s;--t:4.2s"></i>
+          <i style="left:20.9%;top:10.7%;--s:1.6px;--d:-4.0s;--t:3.5s"></i>
+          <i style="left:88.4%;top:19.6%;--s:2.6px;--d:-1.5s;--t:4.1s"></i>
+          <i style="left:79.8%;top:44.0%;--s:1.2px;--d:-5.3s;--t:3.4s"></i>
+          <i style="left:58.1%;top:19.0%;--s:1.2px;--d:-0.8s;--t:3.3s"></i>
+          <i class="g" style="left:88.8%;top:3.3%;--s:1.2px;--d:-5.7s;--t:3.0s"></i>
+          <i style="left:17.6%;top:26.7%;--s:1.6px;--d:-5.6s;--t:4.7s"></i>
+          <i style="left:38.5%;top:30.6%;--s:2.6px;--d:-1.9s;--t:4.7s"></i>
+          <i style="left:97.2%;top:26.8%;--s:1.2px;--d:-5.0s;--t:3.0s"></i>
+          <i style="left:60.5%;top:39.7%;--s:1.6px;--d:-3.4s;--t:3.1s"></i>
+          <i style="left:78.6%;top:2.1%;--s:1.2px;--d:-2.4s;--t:2.8s"></i>
+          <i style="left:76.4%;top:16.2%;--s:1.2px;--d:-4.8s;--t:5.2s"></i>
+          <i class="g" style="left:12.3%;top:7.2%;--s:2px;--d:-3.9s;--t:4.6s"></i>
+          <i style="left:94.9%;top:40.0%;--s:1.2px;--d:-4.9s;--t:3.0s"></i>
+          <i style="left:71.0%;top:44.0%;--s:2px;--d:-4.3s;--t:2.7s"></i>
+          <i style="left:27.7%;top:20.7%;--s:2.6px;--d:-5.7s;--t:3.7s"></i>
+          <i style="left:98.7%;top:10.1%;--s:2.6px;--d:-5.4s;--t:2.5s"></i>
+          <i style="left:92.4%;top:42.2%;--s:1.2px;--d:-2.7s;--t:2.8s"></i>
+          <i style="left:88.0%;top:1.4%;--s:2px;--d:-3.4s;--t:4.8s"></i>
+          <i class="g" style="left:79.1%;top:54.8%;--s:1.6px;--d:-2.0s;--t:5.1s"></i>
+          <i style="left:10.7%;top:50.4%;--s:2.6px;--d:-5.5s;--t:2.6s"></i>
+          <i style="left:24.7%;top:23.2%;--s:1.2px;--d:-5.9s;--t:3.8s"></i>
+          <i style="left:78.5%;top:19.3%;--s:2.6px;--d:-5.1s;--t:3.2s"></i>
+          <i style="left:9.1%;top:26.1%;--s:2px;--d:-2.5s;--t:3.0s"></i>
+          <i style="left:91.1%;top:13.4%;--s:1.2px;--d:-2.6s;--t:2.3s"></i>
+          <i style="left:53.2%;top:40.1%;--s:1.2px;--d:-2.8s;--t:5.2s"></i>
+          <i class="g" style="left:89.3%;top:30.5%;--s:2.6px;--d:-4.1s;--t:5.0s"></i>
+          <i style="left:49.3%;top:55.1%;--s:1.2px;--d:-4.5s;--t:3.5s"></i>
+          <i style="left:55.8%;top:48.4%;--s:2px;--d:-3.8s;--t:3.8s"></i>
+          <i style="left:83.7%;top:32.9%;--s:1.6px;--d:-4.0s;--t:5.1s"></i>
+          <i style="left:86.3%;top:35.7%;--s:1.6px;--d:-5.1s;--t:5.1s"></i>
+          <i style="left:52.4%;top:33.7%;--s:1.2px;--d:-2.5s;--t:2.5s"></i>
+      </div>
+
+      <div class="scene" aria-hidden="false">
+        <div class="layer" data-k="0.02" data-mx="6">
+          <svg class="mtn" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" focusable="false"><g transform="translate(0 50)">
+            <ellipse class="mtn-glow" cx="800" cy="600" rx="720" ry="300" fill="url(#glowG)"/>
+            <path class="mtn-body" d="M280 650 L360 560 L410 500 L440 460 L470 420 L500 445 L520 462 L545 455 L580 400 L620 350 L650 385 L680 400 L710 400 L750 340 L800 300 L835 345 L860 380 L890 395 L930 380 L980 345 L1010 390 L1040 430 L1055 440 L1085 425 L1130 410 L1170 470 L1220 530 L1300 650 L1300 900 L280 900 Z"/>
+            <path class="mtn-shade" d="M360 560 L470 420 L440 560 Z"/><path class="mtn-shade" d="M545 455 L620 350 L600 520 Z"/><path class="mtn-shade" d="M710 400 L800 300 L770 560 Z"/><path class="mtn-shade" d="M890 395 L980 345 L950 540 Z"/><path class="mtn-shade" d="M1055 440 L1130 410 L1110 560 Z"/>
+            <path class="mtn-snow" d="M440 460 L470 420 L500 445 L488 452 L470 472 L455 456 Z"/><path class="mtn-snow" d="M580 400 L620 350 L650 385 L636 392 L620 412 L600 398 Z"/><path class="mtn-snow" d="M735 372 L750 340 L800 300 L835 345 L860 380 L840 372 L820 396 L800 372 L775 402 L755 378 Z"/><path class="mtn-snow" d="M930 380 L980 345 L1010 390 L995 394 L980 416 L960 392 Z"/><path class="mtn-snow" d="M1085 425 L1130 410 L1170 470 L1150 462 L1130 486 L1110 450 Z"/>
+            <path class="mtn-lit" d="M470 420 L500 445 L488 452 L470 472 Z" fill="url(#litG)"/><path class="mtn-lit" d="M620 350 L650 385 L636 392 L620 412 Z" fill="url(#litG)"/><path class="mtn-lit" d="M800 300 L835 345 L860 380 L840 372 L820 396 L800 372 Z" fill="url(#litG)"/><path class="mtn-lit" d="M980 345 L1010 390 L995 394 L980 416 Z" fill="url(#litG)"/><path class="mtn-lit" d="M1130 410 L1170 470 L1150 462 L1130 486 Z" fill="url(#litG)"/>
+          </g></svg>
+        </div>
+        <div class="layer" data-k="0.05" data-mx="10">
+          <svg class="ridge ridge-1" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" fill="currentColor" focusable="false">
+            <path d="M-10 609.6 L6 613.4 L22 617.2 L38 620.7 L54 623.8 L70 626.4 L86 628.3 L102 629.5 L118 630.1 L134 629.9 L150 629.1 L166 627.8 L182 626.1 L198 624.1 L214 622.0 L230 620.0 L246 618.1 L262 616.6 L278 615.4 L294 614.6 L310 614.4 L326 614.5 L342 615.0 L358 615.7 L374 616.6 L390 617.6 L406 618.4 L422 618.9 L438 619.0 L454 618.7 L470 617.9 L486 616.5 L502 614.5 L518 612.1 L534 609.2 L550 606.1 L566 602.9 L582 599.8 L598 596.8 L614 594.2 L630 592.2 L646 590.8 L662 590.1 L678 590.2 L694 591.0 L710 592.6 L726 594.8 L742 597.6 L758 600.7 L774 604.0 L790 607.4 L806 610.7 L822 613.7 L838 616.2 L854 618.3 L870 619.8 L886 620.7 L902 621.1 L918 621.0 L934 620.4 L950 619.5 L966 618.5 L982 617.5 L998 616.5 L1014 615.8 L1030 615.5 L1046 615.5 L1062 616.0 L1078 616.9 L1094 618.2 L1110 619.8 L1126 621.6 L1142 623.5 L1158 625.2 L1174 626.8 L1190 627.9 L1206 628.6 L1222 628.6 L1238 628.0 L1254 626.7 L1270 624.7 L1286 622.1 L1302 618.9 L1318 615.4 L1334 611.7 L1350 607.9 L1366 604.2 L1382 600.9 L1398 597.9 L1414 595.6 L1430 593.9 L1446 592.9 L1462 592.7 L1478 593.1 L1494 594.2 L1510 595.8 L1526 597.8 L1542 600.1 L1558 602.4 L1574 604.7 L1590 606.7 L1606 608.5 L1622 609.8 L1610 900 L-10 900 Z"/>
+            <use href="#pine" x="-16.2" y="582.7" width="12.5" height="31.3"/>
+            <use href="#pine" x="-3.0" y="589.7" width="10.6" height="26.6"/>
+            <use href="#pine" x="10.1" y="587.1" width="13.4" height="33.6"/>
+            <use href="#pine" x="26.2" y="595.5" width="11.1" height="27.7"/>
+            <use href="#pine" x="35.6" y="597.0" width="11.3" height="28.3"/>
+            <use href="#pine" x="49.4" y="596.2" width="13.0" height="32.4"/>
+            <use href="#pine" x="62.9" y="594.4" width="14.9" height="37.2"/>
+            <use href="#pine" x="75.9" y="602.5" width="11.8" height="29.4"/>
+            <use href="#pine" x="87.6" y="602.5" width="12.3" height="30.8"/>
+            <use href="#pine" x="100.4" y="596.2" width="15.6" height="39.1"/>
+            <use href="#pine" x="116.0" y="601.4" width="13.3" height="33.3"/>
+            <use href="#pine" x="126.0" y="602.6" width="12.7" height="31.9"/>
+            <use href="#pine" x="135.6" y="604.1" width="11.9" height="29.6"/>
+            <use href="#pine" x="146.8" y="594.7" width="15.9" height="39.7"/>
+            <use href="#pine" x="158.3" y="603.8" width="11.3" height="28.2"/>
+            <use href="#pine" x="167.0" y="601.3" width="12.0" height="30.0"/>
+            <use href="#pine" x="180.5" y="600.3" width="11.8" height="29.4"/>
+            <use href="#pine" x="191.8" y="595.7" width="13.2" height="33.0"/>
+            <use href="#pine" x="203.3" y="589.8" width="15.2" height="37.9"/>
+            <use href="#pine" x="216.4" y="589.8" width="14.4" height="36.0"/>
+            <use href="#pine" x="229.1" y="586.2" width="15.3" height="38.3"/>
+            <use href="#pine" x="239.0" y="588.2" width="13.9" height="34.9"/>
+            <use href="#pine" x="253.0" y="587.0" width="13.8" height="34.6"/>
+            <use href="#pine" x="264.5" y="583.0" width="15.2" height="38.1"/>
+            <use href="#pine" x="278.5" y="590.1" width="11.6" height="29.1"/>
+            <use href="#pine" x="287.9" y="585.7" width="13.4" height="33.6"/>
+            <use href="#pine" x="301.6" y="590.4" width="11.2" height="27.9"/>
+            <use href="#pine" x="314.7" y="584.5" width="13.9" height="34.8"/>
+            <use href="#pine" x="327.0" y="590.1" width="11.4" height="28.5"/>
+            <use href="#pine" x="337.6" y="582.0" width="15.4" height="38.5"/>
+            <use href="#pine" x="348.1" y="583.9" width="14.8" height="36.9"/>
+            <use href="#pine" x="360.2" y="592.6" width="10.9" height="27.4"/>
+            <use href="#pine" x="374.4" y="593.0" width="11.1" height="27.9"/>
+            <use href="#pine" x="383.2" y="590.5" width="12.6" height="31.4"/>
+            <use href="#pine" x="393.3" y="584.4" width="15.7" height="39.2"/>
+            <use href="#pine" x="406.2" y="587.8" width="14.3" height="35.9"/>
+            <use href="#pine" x="416.6" y="589.0" width="13.9" height="34.8"/>
+            <use href="#pine" x="431.9" y="595.5" width="10.9" height="27.3"/>
+            <use href="#pine" x="443.6" y="592.2" width="12.4" height="31.0"/>
+            <use href="#pine" x="457.5" y="591.6" width="12.4" height="31.1"/>
+            <use href="#pine" x="470.0" y="587.3" width="14.0" height="34.9"/>
+            <use href="#pine" x="480.0" y="581.9" width="16.0" height="40.0"/>
+            <use href="#pine" x="494.6" y="582.5" width="14.9" height="37.2"/>
+            <use href="#pine" x="508.6" y="590.1" width="10.5" height="26.3"/>
+            <use href="#pine" x="520.6" y="580.7" width="13.8" height="34.6"/>
+            <use href="#pine" x="535.4" y="579.6" width="13.1" height="32.7"/>
+            <use href="#pine" x="546.5" y="582.0" width="11.0" height="27.6"/>
+            <use href="#pine" x="556.4" y="579.5" width="11.3" height="28.2"/>
+            <use href="#pine" x="565.7" y="571.1" width="14.2" height="35.4"/>
+            <use href="#pine" x="579.7" y="575.2" width="11.2" height="27.9"/>
+            <use href="#pine" x="592.9" y="573.5" width="10.8" height="27.1"/>
+            <use href="#pine" x="601.6" y="568.1" width="12.6" height="31.5"/>
+            <use href="#pine" x="613.3" y="566.8" width="12.4" height="31.0"/>
+            <use href="#pine" x="623.5" y="565.4" width="12.5" height="31.2"/>
+            <use href="#pine" x="637.2" y="568.2" width="10.6" height="26.6"/>
+            <use href="#pine" x="646.4" y="563.1" width="12.7" height="31.7"/>
+            <use href="#pine" x="657.7" y="563.2" width="12.5" height="31.2"/>
+            <use href="#pine" x="671.6" y="560.5" width="13.8" height="34.5"/>
+            <use href="#pine" x="680.6" y="558.7" width="14.8" height="37.1"/>
+            <use href="#pine" x="693.5" y="568.1" width="10.9" height="27.2"/>
+            <use href="#pine" x="705.4" y="560.1" width="15.3" height="38.3"/>
+            <use href="#pine" x="719.6" y="561.4" width="15.7" height="39.2"/>
+            <use href="#pine" x="734.1" y="572.5" width="11.5" height="28.7"/>
+            <use href="#pine" x="746.2" y="573.1" width="12.3" height="30.8"/>
+            <use href="#pine" x="760.0" y="576.6" width="12.0" height="29.9"/>
+            <use href="#pine" x="768.4" y="573.1" width="14.6" height="36.4"/>
+            <use href="#pine" x="777.8" y="572.9" width="15.6" height="39.1"/>
+            <use href="#pine" x="789.3" y="582.2" width="12.2" height="30.6"/>
+            <use href="#pine" x="801.4" y="584.2" width="12.5" height="31.2"/>
+            <use href="#pine" x="813.5" y="588.6" width="11.4" height="28.5"/>
+            <use href="#pine" x="823.8" y="590.3" width="11.4" height="28.6"/>
+            <use href="#pine" x="837.2" y="591.0" width="12.1" height="30.2"/>
+            <use href="#pine" x="845.2" y="585.1" width="15.4" height="38.4"/>
+            <use href="#pine" x="860.1" y="586.4" width="15.5" height="38.6"/>
+            <use href="#pine" x="871.2" y="594.7" width="11.9" height="29.8"/>
+            <use href="#pine" x="885.8" y="595.0" width="12.1" height="30.2"/>
+            <use href="#pine" x="895.8" y="593.9" width="12.7" height="31.7"/>
+            <use href="#pine" x="906.9" y="597.8" width="10.8" height="27.1"/>
+            <use href="#pine" x="917.8" y="592.4" width="13.2" height="33.0"/>
+            <use href="#pine" x="929.1" y="596.6" width="11.1" height="27.7"/>
+            <use href="#pine" x="939.2" y="590.5" width="13.6" height="34.0"/>
+            <use href="#pine" x="950.2" y="595.5" width="11.0" height="27.5"/>
+            <use href="#pine" x="959.7" y="590.8" width="12.9" height="32.2"/>
+            <use href="#pine" x="970.8" y="586.2" width="14.7" height="36.7"/>
+            <use href="#pine" x="985.8" y="594.4" width="10.5" height="26.2"/>
+            <use href="#pine" x="995.6" y="590.7" width="11.9" height="29.9"/>
+            <use href="#pine" x="1005.9" y="587.0" width="13.4" height="33.6"/>
+            <use href="#pine" x="1017.5" y="586.9" width="13.3" height="33.3"/>
+            <use href="#pine" x="1032.7" y="591.9" width="11.0" height="27.4"/>
+            <use href="#pine" x="1042.9" y="585.5" width="14.0" height="35.0"/>
+            <use href="#pine" x="1055.1" y="585.6" width="14.1" height="35.4"/>
+            <use href="#pine" x="1070.6" y="589.8" width="12.6" height="31.4"/>
+            <use href="#pine" x="1085.3" y="591.0" width="12.6" height="31.4"/>
+            <use href="#pine" x="1098.8" y="586.8" width="15.2" height="38.0"/>
+            <use href="#pine" x="1111.7" y="591.2" width="13.7" height="34.4"/>
+            <use href="#pine" x="1123.6" y="593.8" width="13.2" height="32.9"/>
+            <use href="#pine" x="1134.6" y="596.2" width="12.6" height="31.6"/>
+            <use href="#pine" x="1145.1" y="595.8" width="13.4" height="33.4"/>
+            <use href="#pine" x="1157.7" y="600.2" width="11.9" height="29.8"/>
+            <use href="#pine" x="1171.2" y="596.8" width="14.1" height="35.3"/>
+            <use href="#pine" x="1186.5" y="605.3" width="10.6" height="26.4"/>
+            <use href="#pine" x="1198.5" y="599.1" width="13.7" height="34.2"/>
+            <use href="#pine" x="1211.8" y="601.4" width="12.7" height="31.7"/>
+            <use href="#pine" x="1225.9" y="605.3" width="10.7" height="26.7"/>
+            <use href="#pine" x="1235.8" y="600.6" width="12.6" height="31.6"/>
+            <use href="#pine" x="1247.4" y="595.5" width="14.4" height="36.1"/>
+            <use href="#pine" x="1258.1" y="593.3" width="14.9" height="37.2"/>
+            <use href="#pine" x="1268.7" y="592.8" width="14.4" height="36.1"/>
+            <use href="#pine" x="1279.1" y="590.5" width="14.6" height="36.6"/>
+            <use href="#pine" x="1290.2" y="596.7" width="11.0" height="27.4"/>
+            <use href="#pine" x="1301.8" y="584.0" width="15.5" height="38.7"/>
+            <use href="#pine" x="1311.5" y="581.2" width="15.8" height="39.4"/>
+            <use href="#pine" x="1322.7" y="581.8" width="14.4" height="35.9"/>
+            <use href="#pine" x="1332.8" y="583.1" width="12.7" height="31.8"/>
+            <use href="#pine" x="1341.3" y="575.4" width="15.2" height="38.1"/>
+            <use href="#pine" x="1354.4" y="581.4" width="11.3" height="28.2"/>
+            <use href="#pine" x="1365.6" y="579.1" width="11.2" height="28.0"/>
+            <use href="#pine" x="1375.8" y="571.1" width="13.8" height="34.4"/>
+            <use href="#pine" x="1388.4" y="567.8" width="14.2" height="35.5"/>
+            <use href="#pine" x="1399.5" y="565.3" width="14.6" height="36.4"/>
+            <use href="#pine" x="1415.0" y="570.8" width="11.2" height="27.9"/>
+            <use href="#pine" x="1425.8" y="569.9" width="11.1" height="27.8"/>
+            <use href="#pine" x="1436.6" y="564.6" width="13.2" height="33.0"/>
+            <use href="#pine" x="1447.5" y="564.2" width="13.2" height="33.1"/>
+            <use href="#pine" x="1462.2" y="567.1" width="11.9" height="29.8"/>
+            <use href="#pine" x="1473.6" y="562.2" width="14.5" height="36.2"/>
+            <use href="#pine" x="1488.3" y="569.6" width="11.5" height="28.7"/>
+            <use href="#pine" x="1498.8" y="570.0" width="11.7" height="29.4"/>
+            <use href="#pine" x="1512.8" y="568.6" width="13.2" height="33.0"/>
+            <use href="#pine" x="1526.6" y="574.0" width="11.5" height="28.7"/>
+            <use href="#pine" x="1538.5" y="570.7" width="13.9" height="34.8"/>
+            <use href="#pine" x="1548.6" y="576.4" width="11.9" height="29.6"/>
+            <use href="#pine" x="1558.3" y="580.4" width="10.6" height="26.5"/>
+            <use href="#pine" x="1568.0" y="579.0" width="12.0" height="29.9"/>
+            <use href="#pine" x="1579.8" y="573.1" width="15.5" height="38.8"/>
+            <use href="#pine" x="1591.6" y="582.4" width="11.7" height="29.3"/>
+          </svg>
+        </div>
+        <div class="layer" data-k="0.08" data-mx="16">
+          <svg class="ridge ridge-2" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" fill="currentColor" focusable="false">
+            <path d="M-10 674.7 L6 676.1 L22 676.8 L38 677.0 L54 676.4 L70 675.2 L86 673.4 L102 671.0 L118 668.1 L134 664.8 L150 661.3 L166 657.7 L182 654.0 L198 650.5 L214 647.3 L230 644.4 L246 642.0 L262 640.1 L278 638.7 L294 637.9 L310 637.7 L326 637.9 L342 638.6 L358 639.6 L374 640.9 L390 642.2 L406 643.6 L422 644.8 L438 645.8 L454 646.6 L470 647.0 L486 647.0 L502 646.6 L518 645.8 L534 644.7 L550 643.2 L566 641.6 L582 639.9 L598 638.2 L614 636.6 L630 635.2 L646 634.3 L662 633.7 L678 633.7 L694 634.3 L710 635.4 L726 637.2 L742 639.5 L758 642.3 L774 645.6 L790 649.1 L806 652.9 L822 656.7 L838 660.4 L854 663.9 L870 667.1 L886 669.9 L902 672.1 L918 673.7 L934 674.7 L950 675.0 L966 674.7 L982 673.8 L998 672.4 L1014 670.6 L1030 668.5 L1046 666.2 L1062 663.8 L1078 661.5 L1094 659.4 L1110 657.5 L1126 656.0 L1142 654.8 L1158 654.1 L1174 653.8 L1190 653.9 L1206 654.3 L1222 655.1 L1238 656.0 L1254 657.0 L1270 657.9 L1286 658.7 L1302 659.3 L1318 659.6 L1334 659.4 L1350 658.8 L1366 657.6 L1382 656.0 L1398 653.9 L1414 651.4 L1430 648.5 L1446 645.4 L1462 642.1 L1478 638.9 L1494 635.8 L1510 632.9 L1526 630.4 L1542 628.4 L1558 627.0 L1574 626.2 L1590 626.0 L1606 626.6 L1622 627.8 L1610 900 L-10 900 Z"/>
+            <use href="#pine" x="-13.2" y="636.5" width="18.0" height="45.1"/>
+            <use href="#pine" x="0.9" y="635.2" width="19.2" height="47.9"/>
+            <use href="#pine" x="12.5" y="629.2" width="22.2" height="55.4"/>
+            <use href="#pine" x="32.6" y="636.5" width="18.8" height="46.9"/>
+            <use href="#pine" x="49.6" y="628.9" width="21.9" height="54.8"/>
+            <use href="#pine" x="69.3" y="634.0" width="18.8" height="46.9"/>
+            <use href="#pine" x="87.5" y="632.4" width="18.3" height="45.8"/>
+            <use href="#pine" x="101.7" y="634.3" width="16.4" height="41.1"/>
+            <use href="#pine" x="118.6" y="623.0" width="20.0" height="49.9"/>
+            <use href="#pine" x="132.3" y="617.1" width="21.3" height="53.2"/>
+            <use href="#pine" x="153.2" y="622.8" width="16.7" height="41.7"/>
+            <use href="#pine" x="168.8" y="612.1" width="19.8" height="49.6"/>
+            <use href="#pine" x="185.6" y="613.0" width="17.8" height="44.5"/>
+            <use href="#pine" x="201.5" y="607.8" width="18.7" height="46.6"/>
+            <use href="#pine" x="216.5" y="598.1" width="21.7" height="54.3"/>
+            <use href="#pine" x="232.2" y="595.5" width="21.8" height="54.5"/>
+            <use href="#pine" x="246.3" y="602.8" width="17.7" height="44.2"/>
+            <use href="#pine" x="264.4" y="595.9" width="20.0" height="50.1"/>
+            <use href="#pine" x="282.4" y="596.8" width="19.2" height="47.9"/>
+            <use href="#pine" x="301.2" y="599.4" width="17.8" height="44.6"/>
+            <use href="#pine" x="320.7" y="601.6" width="17.0" height="42.4"/>
+            <use href="#pine" x="337.5" y="600.6" width="17.8" height="44.5"/>
+            <use href="#pine" x="356.8" y="602.0" width="17.8" height="44.4"/>
+            <use href="#pine" x="371.2" y="598.5" width="20.0" height="49.9"/>
+            <use href="#pine" x="390.1" y="598.6" width="20.7" height="51.7"/>
+            <use href="#pine" x="404.9" y="602.4" width="19.4" height="48.6"/>
+            <use href="#pine" x="425.1" y="605.1" width="18.9" height="47.2"/>
+            <use href="#pine" x="436.9" y="597.0" width="22.9" height="57.4"/>
+            <use href="#pine" x="456.5" y="605.4" width="19.3" height="48.3"/>
+            <use href="#pine" x="467.9" y="600.1" width="21.8" height="54.6"/>
+            <use href="#pine" x="480.7" y="602.6" width="20.6" height="51.5"/>
+            <use href="#pine" x="497.0" y="600.0" width="21.6" height="53.9"/>
+            <use href="#pine" x="516.6" y="606.3" width="18.1" height="45.4"/>
+            <use href="#pine" x="532.5" y="608.7" width="16.4" height="41.1"/>
+            <use href="#pine" x="549.2" y="606.8" width="16.6" height="41.5"/>
+            <use href="#pine" x="560.8" y="600.7" width="18.8" height="47.1"/>
+            <use href="#pine" x="578.2" y="592.5" width="21.7" height="54.2"/>
+            <use href="#pine" x="595.0" y="604.0" width="15.7" height="39.2"/>
+            <use href="#pine" x="607.3" y="598.6" width="17.6" height="43.9"/>
+            <use href="#pine" x="617.3" y="588.2" width="21.9" height="54.8"/>
+            <use href="#pine" x="633.7" y="591.7" width="19.9" height="49.6"/>
+            <use href="#pine" x="648.3" y="591.8" width="19.6" height="48.9"/>
+            <use href="#pine" x="664.1" y="596.3" width="17.4" height="43.5"/>
+            <use href="#pine" x="676.8" y="595.8" width="17.7" height="44.3"/>
+            <use href="#pine" x="687.6" y="590.6" width="20.4" height="51.1"/>
+            <use href="#pine" x="699.7" y="588.8" width="21.7" height="54.3"/>
+            <use href="#pine" x="715.5" y="592.3" width="20.9" height="52.2"/>
+            <use href="#pine" x="730.7" y="591.2" width="22.5" height="56.2"/>
+            <use href="#pine" x="747.2" y="601.5" width="18.9" height="47.2"/>
+            <use href="#pine" x="760.6" y="598.5" width="21.7" height="54.1"/>
+            <use href="#pine" x="777.9" y="613.2" width="16.3" height="40.7"/>
+            <use href="#pine" x="791.1" y="605.4" width="21.6" height="54.1"/>
+            <use href="#pine" x="804.5" y="611.6" width="20.1" height="50.4"/>
+            <use href="#pine" x="816.3" y="612.1" width="21.3" height="53.1"/>
+            <use href="#pine" x="837.8" y="623.7" width="18.0" height="45.0"/>
+            <use href="#pine" x="849.7" y="625.8" width="18.2" height="45.6"/>
+            <use href="#pine" x="862.1" y="626.7" width="18.9" height="47.3"/>
+            <use href="#pine" x="880.2" y="637.1" width="15.4" height="38.5"/>
+            <use href="#pine" x="895.1" y="639.3" width="15.3" height="38.2"/>
+            <use href="#pine" x="904.4" y="624.9" width="22.6" height="56.5"/>
+            <use href="#pine" x="926.4" y="637.8" width="17.2" height="42.9"/>
+            <use href="#pine" x="938.1" y="631.4" width="20.3" height="50.7"/>
+            <use href="#pine" x="956.9" y="636.5" width="17.8" height="44.4"/>
+            <use href="#pine" x="971.1" y="632.1" width="19.4" height="48.6"/>
+            <use href="#pine" x="983.9" y="624.8" width="22.3" height="55.7"/>
+            <use href="#pine" x="1000.3" y="625.8" width="21.0" height="52.6"/>
+            <use href="#pine" x="1017.0" y="633.8" width="16.4" height="41.1"/>
+            <use href="#pine" x="1033.4" y="618.0" width="22.5" height="56.2"/>
+            <use href="#pine" x="1055.0" y="630.8" width="15.3" height="38.3"/>
+            <use href="#pine" x="1067.7" y="615.0" width="21.6" height="54.0"/>
+            <use href="#pine" x="1084.6" y="623.4" width="16.8" height="42.0"/>
+            <use href="#pine" x="1097.9" y="614.9" width="19.9" height="49.8"/>
+            <use href="#pine" x="1115.2" y="615.3" width="19.0" height="47.4"/>
+            <use href="#pine" x="1131.4" y="614.6" width="18.7" height="46.8"/>
+            <use href="#pine" x="1150.7" y="614.4" width="18.4" height="46.0"/>
+            <use href="#pine" x="1167.8" y="605.0" width="22.7" height="56.7"/>
+            <use href="#pine" x="1184.8" y="605.1" width="22.7" height="56.8"/>
+            <use href="#pine" x="1201.6" y="607.2" width="22.0" height="55.1"/>
+            <use href="#pine" x="1219.3" y="615.8" width="18.4" height="46.1"/>
+            <use href="#pine" x="1237.9" y="612.6" width="20.5" height="51.2"/>
+            <use href="#pine" x="1258.3" y="623.4" width="15.9" height="39.8"/>
+            <use href="#pine" x="1276.0" y="619.2" width="18.4" height="46.0"/>
+            <use href="#pine" x="1290.8" y="624.2" width="16.3" height="40.7"/>
+            <use href="#pine" x="1305.8" y="610.1" width="23.0" height="57.5"/>
+            <use href="#pine" x="1325.0" y="613.4" width="21.4" height="53.5"/>
+            <use href="#pine" x="1346.1" y="624.9" width="15.7" height="39.2"/>
+            <use href="#pine" x="1362.2" y="608.9" width="22.3" height="55.8"/>
+            <use href="#pine" x="1381.1" y="606.4" width="22.4" height="56.1"/>
+            <use href="#pine" x="1399.4" y="615.5" width="17.2" height="42.9"/>
+            <use href="#pine" x="1412.2" y="602.0" width="22.2" height="55.5"/>
+            <use href="#pine" x="1428.0" y="600.9" width="21.4" height="53.4"/>
+            <use href="#pine" x="1440.6" y="595.9" width="22.5" height="56.2"/>
+            <use href="#pine" x="1462.2" y="605.5" width="16.2" height="40.6"/>
+            <use href="#pine" x="1478.2" y="593.5" width="20.2" height="50.4"/>
+            <use href="#pine" x="1496.5" y="600.3" width="15.6" height="39.1"/>
+            <use href="#pine" x="1512.6" y="595.4" width="16.6" height="41.6"/>
+            <use href="#pine" x="1523.3" y="580.8" width="22.5" height="56.3"/>
+            <use href="#pine" x="1539.6" y="592.9" width="16.2" height="40.6"/>
+            <use href="#pine" x="1552.5" y="583.4" width="20.1" height="50.3"/>
+            <use href="#pine" x="1567.6" y="578.1" width="22.3" height="55.8"/>
+            <use href="#pine" x="1588.4" y="592.1" width="15.9" height="39.7"/>
+          </svg>
+        </div>
+        <div class="layer" data-k="0.10" data-mx="0">
+          <svg class="mist mist-a" viewBox="0 0 3200 260" preserveAspectRatio="none" fill="url(#mistG)" focusable="false">
+            <ellipse cx="200" cy="150" rx="320" ry="60"/><ellipse cx="620" cy="110" rx="260" ry="45"/><ellipse cx="1000" cy="170" rx="380" ry="70"/><ellipse cx="1380" cy="120" rx="240" ry="50"/><ellipse cx="800" cy="205" rx="300" ry="40"/><ellipse cx="1800" cy="150" rx="320" ry="60"/><ellipse cx="2220" cy="110" rx="260" ry="45"/><ellipse cx="2600" cy="170" rx="380" ry="70"/><ellipse cx="2980" cy="120" rx="240" ry="50"/><ellipse cx="2400" cy="205" rx="300" ry="40"/>
+          </svg>
+        </div>
+        <div class="layer" data-k="0.12" data-mx="24">
+          <svg class="ridge ridge-3" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" fill="currentColor" focusable="false">
+            <path d="M-10 716.2 L6 714.3 L22 712.0 L38 709.3 L54 706.3 L70 703.0 L86 699.6 L102 696.1 L118 692.7 L134 689.4 L150 686.4 L166 683.8 L182 681.6 L198 679.9 L214 678.8 L230 678.2 L246 678.3 L262 679.0 L278 680.2 L294 681.9 L310 684.1 L326 686.7 L342 689.6 L358 692.6 L374 695.7 L390 698.8 L406 701.8 L422 704.5 L438 707.0 L454 709.1 L470 710.8 L486 712.1 L502 712.9 L518 713.3 L534 713.3 L550 713.0 L566 712.4 L582 711.5 L598 710.6 L614 709.6 L630 708.6 L646 707.8 L662 707.2 L678 706.9 L694 707.0 L710 707.4 L726 708.2 L742 709.5 L758 711.1 L774 713.1 L790 715.4 L806 718.0 L822 720.7 L838 723.5 L854 726.2 L870 728.8 L886 731.2 L902 733.2 L918 734.9 L934 736.0 L950 736.6 L966 736.7 L982 736.1 L998 735.0 L1014 733.2 L1030 731.0 L1046 728.3 L1062 725.2 L1078 721.8 L1094 718.2 L1110 714.5 L1126 710.9 L1142 707.3 L1158 704.0 L1174 701.0 L1190 698.4 L1206 696.2 L1222 694.5 L1238 693.3 L1254 692.6 L1270 692.3 L1286 692.5 L1302 693.1 L1318 694.1 L1334 695.2 L1350 696.5 L1366 697.9 L1382 699.2 L1398 700.4 L1414 701.4 L1430 702.2 L1446 702.6 L1462 702.7 L1478 702.3 L1494 701.6 L1510 700.6 L1526 699.2 L1542 697.6 L1558 695.8 L1574 693.8 L1590 691.9 L1606 690.0 L1622 688.3 L1610 900 L-10 900 Z"/>
+            <use href="#pine" x="-15.3" y="654.9" width="28.1" height="70.2"/>
+            <use href="#pine" x="2.6" y="660.4" width="24.5" height="61.3"/>
+            <use href="#pine" x="17.8" y="645.6" width="30.0" height="75.1"/>
+            <use href="#pine" x="43.0" y="647.0" width="27.3" height="68.3"/>
+            <use href="#pine" x="59.5" y="644.2" width="27.0" height="67.6"/>
+            <use href="#pine" x="77.4" y="626.9" width="33.0" height="82.5"/>
+            <use href="#pine" x="106.6" y="636.6" width="25.9" height="64.9"/>
+            <use href="#pine" x="125.3" y="626.8" width="28.6" height="71.6"/>
+            <use href="#pine" x="150.7" y="619.6" width="29.9" height="74.7"/>
+            <use href="#pine" x="170.7" y="631.6" width="23.2" height="58.1"/>
+            <use href="#pine" x="184.7" y="615.5" width="29.9" height="74.7"/>
+            <use href="#pine" x="207.1" y="612.3" width="30.8" height="76.9"/>
+            <use href="#pine" x="234.4" y="627.2" width="23.8" height="59.4"/>
+            <use href="#pine" x="250.7" y="610.3" width="32.1" height="80.2"/>
+            <use href="#pine" x="276.0" y="621.8" width="27.7" height="69.3"/>
+            <use href="#pine" x="297.0" y="633.1" width="23.7" height="59.2"/>
+            <use href="#pine" x="316.5" y="619.1" width="32.0" height="80.0"/>
+            <use href="#pine" x="341.7" y="626.9" width="30.5" height="76.1"/>
+            <use href="#pine" x="369.9" y="645.4" width="24.1" height="60.3"/>
+            <use href="#pine" x="387.8" y="630.7" width="32.9" height="82.2"/>
+            <use href="#pine" x="411.2" y="634.3" width="33.1" height="82.7"/>
+            <use href="#pine" x="437.0" y="647.2" width="28.6" height="71.6"/>
+            <use href="#pine" x="455.9" y="657.9" width="24.5" height="61.3"/>
+            <use href="#pine" x="476.1" y="661.4" width="23.6" height="59.1"/>
+            <use href="#pine" x="494.3" y="658.3" width="25.5" height="63.7"/>
+            <use href="#pine" x="512.9" y="649.8" width="29.6" height="73.9"/>
+            <use href="#pine" x="534.9" y="655.7" width="26.7" height="66.7"/>
+            <use href="#pine" x="550.5" y="649.3" width="29.4" height="73.4"/>
+            <use href="#pine" x="567.8" y="648.2" width="29.5" height="73.7"/>
+            <use href="#pine" x="588.0" y="657.6" width="24.6" height="61.4"/>
+            <use href="#pine" x="602.9" y="650.1" width="27.6" height="69.0"/>
+            <use href="#pine" x="628.0" y="657.5" width="23.5" height="58.8"/>
+            <use href="#pine" x="639.3" y="635.5" width="33.5" height="83.6"/>
+            <use href="#pine" x="660.9" y="640.2" width="31.0" height="77.6"/>
+            <use href="#pine" x="680.0" y="639.0" width="31.6" height="79.1"/>
+            <use href="#pine" x="709.1" y="656.4" width="24.0" height="59.9"/>
+            <use href="#pine" x="727.1" y="657.5" width="24.1" height="60.1"/>
+            <use href="#pine" x="748.1" y="651.8" width="27.8" height="69.5"/>
+            <use href="#pine" x="772.6" y="651.9" width="29.4" height="73.4"/>
+            <use href="#pine" x="795.9" y="655.8" width="29.3" height="73.2"/>
+            <use href="#pine" x="814.1" y="654.9" width="31.2" height="78.1"/>
+            <use href="#pine" x="831.4" y="653.3" width="33.4" height="83.6"/>
+            <use href="#pine" x="856.8" y="674.3" width="25.3" height="63.3"/>
+            <use href="#pine" x="874.4" y="675.8" width="25.8" height="64.6"/>
+            <use href="#pine" x="893.4" y="672.3" width="28.6" height="71.6"/>
+            <use href="#pine" x="912.7" y="679.3" width="26.1" height="65.3"/>
+            <use href="#pine" x="933.0" y="685.9" width="23.5" height="58.9"/>
+            <use href="#pine" x="955.2" y="682.4" width="25.2" height="63.1"/>
+            <use href="#pine" x="976.4" y="680.3" width="25.7" height="64.4"/>
+            <use href="#pine" x="993.0" y="671.1" width="29.3" height="73.1"/>
+            <use href="#pine" x="1014.3" y="669.2" width="28.8" height="72.1"/>
+            <use href="#pine" x="1030.3" y="657.5" width="32.9" height="82.1"/>
+            <use href="#pine" x="1057.5" y="657.8" width="30.3" height="75.8"/>
+            <use href="#pine" x="1083.7" y="655.4" width="28.8" height="71.9"/>
+            <use href="#pine" x="1099.4" y="649.5" width="29.8" height="74.5"/>
+            <use href="#pine" x="1126.1" y="656.7" width="23.9" height="59.8"/>
+            <use href="#pine" x="1145.3" y="645.6" width="27.1" height="67.7"/>
+            <use href="#pine" x="1166.5" y="649.9" width="23.4" height="58.6"/>
+            <use href="#pine" x="1190.2" y="642.0" width="25.4" height="63.5"/>
+            <use href="#pine" x="1214.0" y="634.9" width="27.5" height="68.7"/>
+            <use href="#pine" x="1238.5" y="638.7" width="25.1" height="62.7"/>
+            <use href="#pine" x="1258.5" y="631.0" width="28.5" height="71.3"/>
+            <use href="#pine" x="1273.1" y="622.4" width="32.6" height="81.6"/>
+            <use href="#pine" x="1291.7" y="627.3" width="30.8" height="76.9"/>
+            <use href="#pine" x="1319.0" y="638.9" width="26.1" height="65.4"/>
+            <use href="#pine" x="1333.1" y="625.8" width="32.9" height="82.2"/>
+            <use href="#pine" x="1350.5" y="633.2" width="30.1" height="75.2"/>
+            <use href="#pine" x="1369.7" y="633.1" width="30.9" height="77.2"/>
+            <use href="#pine" x="1392.7" y="648.7" width="24.3" height="60.6"/>
+            <use href="#pine" x="1411.0" y="634.4" width="31.5" height="78.7"/>
+            <use href="#pine" x="1433.9" y="644.7" width="26.9" height="67.3"/>
+            <use href="#pine" x="1454.7" y="632.0" width="32.8" height="82.0"/>
+            <use href="#pine" x="1485.2" y="650.0" width="23.9" height="59.9"/>
+            <use href="#pine" x="1504.8" y="631.1" width="31.9" height="79.7"/>
+            <use href="#pine" x="1531.1" y="634.2" width="29.3" height="73.2"/>
+            <use href="#pine" x="1552.7" y="628.0" width="30.9" height="77.4"/>
+            <use href="#pine" x="1572.2" y="634.3" width="27.0" height="67.5"/>
+            <use href="#pine" x="1587.9" y="629.6" width="28.3" height="70.8"/>
+          </svg>
+        </div>
+        <div class="layer" data-k="0.17" data-mx="34">
+          <svg class="ridge ridge-4" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" fill="currentColor" focusable="false">
+            <path d="M-10 753.4 L6 751.9 L22 750.3 L38 748.8 L54 747.3 L70 746.0 L86 744.8 L102 744.0 L118 743.4 L134 743.2 L150 743.4 L166 744.1 L182 745.1 L198 746.6 L214 748.5 L230 750.8 L246 753.5 L262 756.4 L278 759.5 L294 762.8 L310 766.2 L326 769.6 L342 773.0 L358 776.2 L374 779.1 L390 781.8 L406 784.2 L422 786.2 L438 787.7 L454 788.8 L470 789.4 L486 789.6 L502 789.4 L518 788.7 L534 787.7 L550 786.3 L566 784.7 L582 782.9 L598 780.9 L614 778.9 L630 776.9 L646 775.0 L662 773.3 L678 771.7 L694 770.4 L710 769.3 L726 768.6 L742 768.1 L758 768.0 L774 768.2 L790 768.7 L806 769.4 L822 770.3 L838 771.3 L854 772.4 L870 773.5 L886 774.6 L902 775.6 L918 776.3 L934 776.9 L950 777.1 L966 777.0 L982 776.5 L998 775.7 L1014 774.4 L1030 772.8 L1046 770.8 L1062 768.5 L1078 765.9 L1094 763.0 L1110 760.0 L1126 756.8 L1142 753.6 L1158 750.5 L1174 747.4 L1190 744.6 L1206 742.0 L1222 739.7 L1238 737.8 L1254 736.4 L1270 735.4 L1286 734.8 L1302 734.8 L1318 735.2 L1334 736.0 L1350 737.3 L1366 739.0 L1382 740.9 L1398 743.2 L1414 745.6 L1430 748.1 L1446 750.7 L1462 753.2 L1478 755.7 L1494 758.0 L1510 760.0 L1526 761.8 L1542 763.3 L1558 764.5 L1574 765.3 L1590 765.8 L1606 766.0 L1622 765.8 L1610 900 L-10 900 Z"/>
+            <use href="#pine" x="-18.8" y="672.7" width="37.1" height="92.8"/>
+            <use href="#pine" x="7.7" y="673.2" width="35.7" height="89.3"/>
+            <use href="#pine" x="46.2" y="676.0" width="32.8" height="82.0"/>
+            <use href="#pine" x="76.1" y="651.8" width="43.0" height="107.4"/>
+            <use href="#pine" x="113.6" y="661.3" width="38.1" height="95.3"/>
+            <use href="#pine" x="146.8" y="671.8" width="33.6" height="83.9"/>
+            <use href="#pine" x="169.6" y="648.0" width="45.6" height="114.1"/>
+            <use href="#pine" x="208.9" y="663.4" width="40.6" height="101.5"/>
+            <use href="#pine" x="240.8" y="677.8" width="36.3" height="90.7"/>
+            <use href="#pine" x="275.8" y="679.2" width="39.0" height="97.6"/>
+            <use href="#pine" x="310.8" y="679.5" width="42.5" height="106.2"/>
+            <use href="#pine" x="350.7" y="705.3" width="33.8" height="84.5"/>
+            <use href="#pine" x="370.1" y="682.8" width="46.3" height="115.7"/>
+            <use href="#pine" x="401.9" y="700.3" width="39.9" height="99.8"/>
+            <use href="#pine" x="435.5" y="719.1" width="32.4" height="80.9"/>
+            <use href="#pine" x="470.1" y="711.1" width="36.5" height="91.2"/>
+            <use href="#pine" x="501.7" y="705.6" width="38.6" height="96.5"/>
+            <use href="#pine" x="531.8" y="707.0" width="36.9" height="92.2"/>
+            <use href="#pine" x="562.6" y="684.8" width="45.4" height="113.5"/>
+            <use href="#pine" x="603.8" y="701.2" width="35.7" height="89.3"/>
+            <use href="#pine" x="639.6" y="697.0" width="35.7" height="89.2"/>
+            <use href="#pine" x="670.3" y="669.8" width="46.8" height="117.0"/>
+            <use href="#pine" x="707.5" y="696.4" width="33.6" height="84.0"/>
+            <use href="#pine" x="740.9" y="681.4" width="40.3" height="100.7"/>
+            <use href="#pine" x="771.1" y="669.3" width="46.3" height="115.7"/>
+            <use href="#pine" x="807.0" y="669.3" width="47.2" height="118.0"/>
+            <use href="#pine" x="842.2" y="675.9" width="45.2" height="113.1"/>
+            <use href="#pine" x="873.8" y="688.4" width="40.3" height="100.8"/>
+            <use href="#pine" x="908.6" y="702.5" width="34.5" height="86.2"/>
+            <use href="#pine" x="939.8" y="694.5" width="38.4" height="96.0"/>
+            <use href="#pine" x="968.1" y="705.3" width="33.1" height="82.7"/>
+            <use href="#pine" x="999.0" y="701.2" width="34.0" height="84.9"/>
+            <use href="#pine" x="1031.9" y="682.3" width="40.8" height="101.9"/>
+            <use href="#pine" x="1064.4" y="686.6" width="36.5" height="91.3"/>
+            <use href="#pine" x="1100.7" y="689.0" width="32.4" height="80.9"/>
+            <use href="#pine" x="1123.9" y="670.2" width="38.7" height="96.7"/>
+            <use href="#pine" x="1153.5" y="661.4" width="40.1" height="100.2"/>
+            <use href="#pine" x="1178.3" y="651.6" width="42.5" height="106.3"/>
+            <use href="#pine" x="1208.4" y="660.3" width="36.7" height="91.6"/>
+            <use href="#pine" x="1238.7" y="657.1" width="36.8" height="91.9"/>
+            <use href="#pine" x="1268.6" y="661.4" width="34.2" height="85.4"/>
+            <use href="#pine" x="1298.6" y="641.1" width="43.8" height="109.5"/>
+            <use href="#pine" x="1339.3" y="662.6" width="35.1" height="87.7"/>
+            <use href="#pine" x="1371.6" y="651.0" width="42.5" height="106.3"/>
+            <use href="#pine" x="1399.3" y="667.0" width="36.8" height="92.0"/>
+            <use href="#pine" x="1430.9" y="653.8" width="45.7" height="114.2"/>
+            <use href="#pine" x="1457.1" y="666.1" width="41.7" height="104.1"/>
+            <use href="#pine" x="1491.5" y="673.2" width="40.5" height="101.3"/>
+            <use href="#pine" x="1525.4" y="686.9" width="35.6" height="89.0"/>
+            <use href="#pine" x="1557.1" y="664.9" width="46.8" height="117.1"/>
+          </svg>
+        </div>
+        <div class="layer" data-k="0.20" data-mx="0">
+          <svg class="mist mist-b" viewBox="0 0 3200 260" preserveAspectRatio="none" fill="url(#mistG)" focusable="false">
+            <ellipse cx="200" cy="150" rx="320" ry="60"/><ellipse cx="620" cy="110" rx="260" ry="45"/><ellipse cx="1000" cy="170" rx="380" ry="70"/><ellipse cx="1380" cy="120" rx="240" ry="50"/><ellipse cx="800" cy="205" rx="300" ry="40"/><ellipse cx="1800" cy="150" rx="320" ry="60"/><ellipse cx="2220" cy="110" rx="260" ry="45"/><ellipse cx="2600" cy="170" rx="380" ry="70"/><ellipse cx="2980" cy="120" rx="240" ry="50"/><ellipse cx="2400" cy="205" rx="300" ry="40"/>
+          </svg>
+        </div>
+        <div class="layer" data-k="0.23" data-mx="48">
+          <svg class="ridge ridge-5" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" fill="currentColor" focusable="false">
+            <path d="M-10 831.0 L6 830.4 L22 829.9 L38 829.5 L54 829.3 L70 829.2 L86 829.3 L102 829.6 L118 830.1 L134 830.8 L150 831.7 L166 832.8 L182 834.0 L198 835.4 L214 836.8 L230 838.3 L246 839.8 L262 841.3 L278 842.8 L294 844.2 L310 845.4 L326 846.5 L342 847.3 L358 848.0 L374 848.3 L390 848.5 L406 848.3 L422 847.9 L438 847.2 L454 846.2 L470 844.9 L486 843.5 L502 841.8 L518 839.9 L534 837.9 L550 835.8 L566 833.6 L582 831.4 L598 829.3 L614 827.2 L630 825.2 L646 823.3 L662 821.6 L678 820.1 L694 818.9 L710 817.8 L726 817.0 L742 816.5 L758 816.2 L774 816.1 L790 816.2 L806 816.6 L822 817.1 L838 817.7 L854 818.5 L870 819.3 L886 820.2 L902 821.0 L918 821.8 L934 822.5 L950 823.2 L966 823.7 L982 824.0 L998 824.2 L1014 824.1 L1030 823.9 L1046 823.5 L1062 822.9 L1078 822.2 L1094 821.3 L1110 820.3 L1126 819.1 L1142 817.9 L1158 816.7 L1174 815.5 L1190 814.3 L1206 813.3 L1222 812.3 L1238 811.5 L1254 810.9 L1270 810.5 L1286 810.3 L1302 810.4 L1318 810.8 L1334 811.4 L1350 812.3 L1366 813.4 L1382 814.8 L1398 816.5 L1414 818.3 L1430 820.3 L1446 822.4 L1462 824.6 L1478 826.8 L1494 829.1 L1510 831.3 L1526 833.4 L1542 835.5 L1558 837.3 L1574 839.0 L1590 840.5 L1606 841.8 L1622 842.8 L1610 900 L-10 900 Z"/>
+            <use href="#pine" x="-28.6" y="703.3" width="59.2" height="148.0"/>
+            <use href="#pine" x="31.4" y="722.6" width="49.6" height="124.1"/>
+            <use href="#pine" x="70.5" y="700.0" width="60.3" height="150.7"/>
+            <use href="#pine" x="112.5" y="698.8" width="61.6" height="154.1"/>
+            <use href="#pine" x="168.9" y="723.1" width="52.1" height="130.3"/>
+            <use href="#pine" x="204.3" y="709.8" width="60.0" height="149.9"/>
+            <use href="#pine" x="244.2" y="719.9" width="57.0" height="142.4"/>
+            <use href="#pine" x="285.4" y="722.1" width="57.5" height="143.7"/>
+            <use href="#pine" x="335.1" y="740.5" width="50.0" height="125.0"/>
+            <use href="#pine" x="372.1" y="721.7" width="58.9" height="147.4"/>
+            <use href="#pine" x="424.7" y="745.9" width="46.8" height="117.1"/>
+            <use href="#pine" x="463.4" y="709.3" width="62.0" height="155.0"/>
+            <use href="#pine" x="524.3" y="732.9" width="48.0" height="119.9"/>
+            <use href="#pine" x="565.3" y="729.2" width="47.1" height="117.8"/>
+            <use href="#pine" x="611.7" y="710.4" width="52.9" height="132.4"/>
+            <use href="#pine" x="645.3" y="689.3" width="60.9" height="152.4"/>
+            <use href="#pine" x="682.8" y="687.0" width="60.8" height="151.9"/>
+            <use href="#pine" x="721.8" y="697.8" width="55.1" height="137.8"/>
+            <use href="#pine" x="770.0" y="704.0" width="52.3" height="130.6"/>
+            <use href="#pine" x="819.6" y="715.4" width="47.7" height="119.2"/>
+            <use href="#pine" x="875.2" y="717.4" width="48.1" height="120.3"/>
+            <use href="#pine" x="909.9" y="698.6" width="57.7" height="144.3"/>
+            <use href="#pine" x="946.0" y="697.7" width="58.7" height="146.8"/>
+            <use href="#pine" x="984.1" y="693.8" width="60.6" height="151.5"/>
+            <use href="#pine" x="1032.4" y="691.9" width="60.9" height="152.3"/>
+            <use href="#pine" x="1088.1" y="723.8" width="44.8" height="112.1"/>
+            <use href="#pine" x="1141.4" y="717.6" width="45.9" height="114.6"/>
+            <use href="#pine" x="1172.4" y="687.8" width="58.5" height="146.2"/>
+            <use href="#pine" x="1230.6" y="702.4" width="50.4" height="126.1"/>
+            <use href="#pine" x="1278.8" y="712.9" width="45.4" height="113.4"/>
+            <use href="#pine" x="1313.7" y="684.3" width="59.4" height="148.4"/>
+            <use href="#pine" x="1361.0" y="682.3" width="62.1" height="155.3"/>
+            <use href="#pine" x="1415.8" y="705.5" width="54.2" height="135.4"/>
+            <use href="#pine" x="1461.6" y="703.1" width="58.4" height="145.9"/>
+            <use href="#pine" x="1502.8" y="721.0" width="52.5" height="131.2"/>
+            <use href="#pine" x="1551.2" y="722.4" width="54.4" height="136.1"/>
+          </svg>
+        </div>
+        <div class="layer layer--tree" data-k="0.23" data-mx="22">
+          <svg class="tree" viewBox="0 0 300 520" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="A string-lit Christmas pine">
+            <rect class="trunk" x="134" y="452" width="32" height="68"/>
+            <path class="tier" d="M150 260 L10 458 Q80.0 472 150 458 Q220.0 472 290 458 Z"/><path class="tier" d="M150 180 L36 350 Q93.0 364 150 350 Q207.0 364 264 350 Z"/><path class="tier" d="M150 110 L62 255 Q106.0 269 150 255 Q194.0 269 238 255 Z"/><path class="tier" d="M150 60 L88 170 Q119.0 184 150 170 Q181.0 184 212 170 Z"/>
+            <path class="tier-shade" d="M150 260 L290 458 Q220.0 472 150 458 Z"/><path class="tier-shade" d="M150 180 L264 350 Q207.0 364 150 350 Z"/><path class="tier-shade" d="M150 110 L238 255 Q194.0 269 150 255 Z"/><path class="tier-shade" d="M150 60 L212 170 Q181.0 184 150 170 Z"/>
+            <path class="swag" d="M107.2 136 Q150 174 192.8 136"/><path class="swag" d="M82.6 221 Q150 259 217.4 221"/><path class="swag" d="M58.8 316 Q150 354 241.2 316"/><path class="swag" d="M34.0 424 Q150 462 266.0 424"/>
+            <g class="bulb gold" style="--d:-0.00s;--t:1.60s"><circle class="halo" cx="128.6" cy="150.2" r="9"/><circle cx="128.6" cy="150.2" r="4.4"/></g><g class="bulb berry" style="--d:-0.37s;--t:1.95s"><circle class="halo" cx="150.0" cy="155.0" r="9"/><circle cx="150.0" cy="155.0" r="4.4"/></g><g class="bulb alpen" style="--d:-0.74s;--t:2.30s"><circle class="halo" cx="171.4" cy="150.2" r="9"/><circle cx="171.4" cy="150.2" r="4.4"/></g><g class="bulb gold" style="--d:-1.11s;--t:2.65s"><circle class="halo" cx="109.6" cy="233.2" r="9"/><circle cx="109.6" cy="233.2" r="4.4"/></g><g class="bulb berry" style="--d:-1.48s;--t:1.60s"><circle class="halo" cx="136.5" cy="239.2" r="9"/><circle cx="136.5" cy="239.2" r="4.4"/></g><g class="bulb alpen" style="--d:-1.85s;--t:1.95s"><circle class="halo" cx="163.5" cy="239.2" r="9"/><circle cx="163.5" cy="239.2" r="4.4"/></g><g class="bulb gold" style="--d:-2.22s;--t:2.30s"><circle class="halo" cx="190.4" cy="233.2" r="9"/><circle cx="190.4" cy="233.2" r="4.4"/></g><g class="bulb berry" style="--d:-2.59s;--t:2.65s"><circle class="halo" cx="89.2" cy="326.6" r="9"/><circle cx="89.2" cy="326.6" r="4.4"/></g><g class="bulb alpen" style="--d:-2.96s;--t:1.60s"><circle class="halo" cx="119.6" cy="332.9" r="9"/><circle cx="119.6" cy="332.9" r="4.4"/></g><g class="bulb gold" style="--d:-0.23s;--t:1.95s"><circle class="halo" cx="150.0" cy="335.0" r="9"/><circle cx="150.0" cy="335.0" r="4.4"/></g><g class="bulb berry" style="--d:-0.60s;--t:2.30s"><circle class="halo" cx="180.4" cy="332.9" r="9"/><circle cx="180.4" cy="332.9" r="4.4"/></g><g class="bulb alpen" style="--d:-0.97s;--t:2.65s"><circle class="halo" cx="210.8" cy="326.6" r="9"/><circle cx="210.8" cy="326.6" r="4.4"/></g><g class="bulb gold" style="--d:-1.34s;--t:1.60s"><circle class="halo" cx="67.2" cy="433.3" r="9"/><circle cx="67.2" cy="433.3" r="4.4"/></g><g class="bulb berry" style="--d:-1.71s;--t:1.95s"><circle class="halo" cx="100.3" cy="439.5" r="9"/><circle cx="100.3" cy="439.5" r="4.4"/></g><g class="bulb alpen" style="--d:-2.08s;--t:2.30s"><circle class="halo" cx="133.4" cy="442.6" r="9"/><circle cx="133.4" cy="442.6" r="4.4"/></g><g class="bulb gold" style="--d:-2.45s;--t:2.65s"><circle class="halo" cx="166.6" cy="442.6" r="9"/><circle cx="166.6" cy="442.6" r="4.4"/></g><g class="bulb berry" style="--d:-2.82s;--t:1.60s"><circle class="halo" cx="199.7" cy="439.5" r="9"/><circle cx="199.7" cy="439.5" r="4.4"/></g><g class="bulb alpen" style="--d:-0.09s;--t:1.95s"><circle class="halo" cx="232.8" cy="433.3" r="9"/><circle cx="232.8" cy="433.3" r="4.4"/></g>
+            <g class="orn berry" style="--d:-0.00s"><line x1="150.0" y1="120" x2="150.0" y2="129"/><circle cx="150.0" cy="136" r="7"/><rect x="147.5" y="127" width="5" height="4"/></g><g class="orn gold" style="--d:-0.23s"><line x1="127.2" y1="185" x2="127.2" y2="194"/><circle cx="127.2" cy="201" r="7"/><rect x="124.7" y="192" width="5" height="4"/></g><g class="orn mist" style="--d:-0.46s"><line x1="174.6" y1="200" x2="174.6" y2="209"/><circle cx="174.6" cy="216" r="7"/><rect x="172.1" y="207" width="5" height="4"/></g><g class="orn alpen" style="--d:-0.69s"><line x1="116.5" y1="280" x2="116.5" y2="289"/><circle cx="116.5" cy="296" r="7"/><rect x="114.0" y="287" width="5" height="4"/></g><g class="orn berry" style="--d:-0.92s"><line x1="185.0" y1="296" x2="185.0" y2="305"/><circle cx="185.0" cy="312" r="7"/><rect x="182.5" y="303" width="5" height="4"/></g><g class="orn gold" style="--d:-1.15s"><line x1="104.7" y1="388" x2="104.7" y2="397"/><circle cx="104.7" cy="404" r="7"/><rect x="102.2" y="395" width="5" height="4"/></g><g class="orn mist" style="--d:-1.38s"><line x1="199.5" y1="400" x2="199.5" y2="409"/><circle cx="199.5" cy="416" r="7"/><rect x="197.0" y="407" width="5" height="4"/></g>
+            <circle class="star-halo" cx="150" cy="50" r="30"/>
+            <polygon class="tree-star" points="150.0,26.0 155.9,41.9 172.8,42.6 159.5,53.1 164.1,69.4 150.0,60.0 135.9,69.4 140.5,53.1 127.2,42.6 144.1,41.9"/>
+          </svg>
+        </div>
+      </div>
+
+      <canvas class="snow" aria-hidden="true"></canvas>
+
+      <div class="hero-copy hero-fade">
+        <div class="wrap">
+          <p class="line label"><span>Darjeeling · West Bengal · Dec 2026</span></p>
+          <h1 id="hero-title" class="line name"><span>Binayak Roy</span></h1>
+          <p class="line tagline"><span>Building robots, sensors and small AI tools from the hills.</span></p>
+        </div>
+      </div>
+      <p class="cue label hero-fade" aria-hidden="true">Scroll</p>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT · station: Siliguri Junction -->
+  <section class="sec sec--t1" id="about" data-rail="dark" aria-labelledby="about-title">
+    <div class="wrap grid">
+      <header class="sec-head about-head">
+        <p class="label station">About · Siliguri Junction</p>
+        <h2 id="about-title">Where the line starts climbing.</h2>
+      </header>
+      <div class="about-body">
+        <p class="about-text">I'm Binayak Roy, a first-year IT student at RCCIIT, from Darjeeling. My interests lean toward robotics, IoT and AI. I build hackathon projects, usually against a deadline and with a team.</p>
+        <p class="label edit-note">[EDIT] Confirm year of study. Add one line about home, or a favourite build.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SKILLS · station: Kurseong -->
+  <section class="sec sec--t2" id="skills" data-rail="dark" aria-labelledby="skills-title">
+    <div class="wrap grid">
+      <header class="sec-head skills-head">
+        <p class="label station">Skills · Kurseong</p>
+        <h2 id="skills-title">What is in the toolbox, as of my repos.</h2>
+        <p class="sec-sub">Listed from what appears in my public GitHub projects, not from what I have read about.</p>
+      </header>
+      <dl class="skills-list">
+        <div class="skill-row">
+          <dt>Languages</dt>
+          <dd>Python, JavaScript, TypeScript, C, C#, Dart</dd>
+        </div>
+        <div class="skill-row">
+          <dt>Frameworks</dt>
+          <dd>React, Next.js, Vite, Tailwind CSS, FastAPI, Express, Flutter, Streamlit, Unity</dd>
+        </div>
+        <div class="skill-row">
+          <dt>Tools</dt>
+          <dd>Git and GitHub, Docker, Firebase, Supabase, Vercel, Render, Playwright, Vitest, pytest, QNX</dd>
+        </div>
+        <div class="skill-row">
+          <dt>AI/ML</dt>
+          <dd>Gemini API, Ollama, MCP and FastMCP, NumPy, Z3 solver</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 4. PROJECTS · station: Ghum -->
+  <section class="sec sec--t3" id="projects" data-rail="light" aria-labelledby="projects-title">
+    <div class="wrap">
+      <header class="sec-head projects-head">
+        <p class="label station">Projects · Ghum</p>
+        <h2 id="projects-title">The highest stop on the line, and the work I'd show first.</h2>
+      </header>
+      <ol class="tags">
+        <li class="tag-wrap" style="--rot:-1.6deg">
+          <article class="tag" aria-labelledby="tag-01">
+            <svg class="tag-string" viewBox="0 0 60 70" aria-hidden="true" focusable="false"><path d="M30 60 C20 44 8 32 16 17 C24 3 42 3 46 17 C50 30 38 46 30 60"/></svg>
+            <div class="tag-body">
+              <p class="tag-no label">No. 01</p>
+              <figure class="tag-media">
+                <img src="https://opengraph.githubassets.com/1/Biley7/StopBucks" width="1200" height="600" loading="lazy" decoding="async" alt="GitHub preview card for the StopBucks repository">
+                <svg class="tag-fallback" viewBox="0 0 1200 600" role="img" aria-label="StopBucks (preview unavailable)" hidden>
+                  <use href="#tag-art"/>
+                  <text x="60" y="120" class="fb-title">StopBucks</text>
+                </svg>
+                <div class="stamp stamp--berry" aria-hidden="true"><span class="stamp-top">Platform 1</span><span class="stamp-sub">Behavioural finance</span></div>
+              </figure>
+              <h3 id="tag-01" class="tag-title">StopBucks</h3>
+              <p class="tag-line"><span class="label">Problem</span>Expense trackers log spending after the money has gone, and financial literacy fades at a late-night checkout.</p>
+              <p class="tag-line"><span class="label">Built</span>A zero-guilt money app for students: a daily safe-to-spend runway, a 48-hour cool-off vault and a 9-level behavioural-finance Dojo.</p>
+              <ul class="chips" aria-label="Tech stack"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Framer Motion</li><li>Gemini API</li><li>Vitest</li></ul>
+              <p class="tag-links">
+                <a href="https://github.com/Biley7/StopBucks" target="_blank" rel="noopener noreferrer">Code<span aria-hidden="true"> &rarr;</span></a>
+                <a href="https://stop-bucks.vercel.app" target="_blank" rel="noopener noreferrer">Live<span aria-hidden="true"> &rarr;</span></a>
+              </p>
+            </div>
+          </article>
+        </li>
+        <li class="tag-wrap" style="--rot:1.2deg">
+          <article class="tag" aria-labelledby="tag-02">
+            <svg class="tag-string" viewBox="0 0 60 70" aria-hidden="true" focusable="false"><path d="M30 60 C20 44 8 32 16 17 C24 3 42 3 46 17 C50 30 38 46 30 60"/></svg>
+            <div class="tag-body">
+              <p class="tag-no label">No. 02</p>
+              <figure class="tag-media">
+                <img src="https://opengraph.githubassets.com/1/Biley7/Aegis-MCP" width="1200" height="600" loading="lazy" decoding="async" alt="GitHub preview card for the AEGIS-PROCURE MCP repository">
+                <svg class="tag-fallback" viewBox="0 0 1200 600" role="img" aria-label="AEGIS-PROCURE MCP (preview unavailable)" hidden>
+                  <use href="#tag-art"/>
+                  <text x="60" y="120" class="fb-title">AEGIS-PROCURE MCP</text>
+                </svg>
+                <div class="stamp stamp--train" aria-hidden="true"><span class="stamp-top">Platform 2</span><span class="stamp-sub">Kaya AI Grand Challenge</span></div>
+              </figure>
+              <h3 id="tag-02" class="tag-title">AEGIS-PROCURE MCP</h3>
+              <p class="tag-line"><span class="label">Problem</span>Single-prompt LLM agents guess at missing bid lines and can state an award with confidence they have not earned.</p>
+              <p class="tag-line"><span class="label">Built</span>An air-gapped MCP suite for Kaya AI&#x27;s Amber orchestrator. It checks specs and BIM with Z3 and IfcOpenShell, and leaves award sign-off to a human.</p>
+              <ul class="chips" aria-label="Tech stack"><li>Python</li><li>FastMCP</li><li>FastAPI</li><li>Z3</li><li>IfcOpenShell</li><li>React + Vite</li></ul>
+              <p class="tag-links">
+                <a href="https://github.com/Biley7/Aegis-MCP" target="_blank" rel="noopener noreferrer">Code<span aria-hidden="true"> &rarr;</span></a>
+                <a href="https://youtu.be/rTyGcJ3K-EU" target="_blank" rel="noopener noreferrer">Demo video<span aria-hidden="true"> &rarr;</span></a>
+              </p>
+            </div>
+          </article>
+        </li>
+        <li class="tag-wrap" style="--rot:-0.8deg">
+          <article class="tag" aria-labelledby="tag-03">
+            <svg class="tag-string" viewBox="0 0 60 70" aria-hidden="true" focusable="false"><path d="M30 60 C20 44 8 32 16 17 C24 3 42 3 46 17 C50 30 38 46 30 60"/></svg>
+            <div class="tag-body">
+              <p class="tag-no label">No. 03</p>
+              <figure class="tag-media">
+                <img src="https://opengraph.githubassets.com/1/Biley7/solguard-ai." width="1200" height="600" loading="lazy" decoding="async" alt="GitHub preview card for the SolGuard AI repository">
+                <svg class="tag-fallback" viewBox="0 0 1200 600" role="img" aria-label="SolGuard AI (preview unavailable)" hidden>
+                  <use href="#tag-art"/>
+                  <text x="60" y="120" class="fb-title">SolGuard AI</text>
+                </svg>
+                <div class="stamp stamp--berry" aria-hidden="true"><span class="stamp-top">Platform 3</span><span class="stamp-sub">Solana devnet</span></div>
+              </figure>
+              <h3 id="tag-03" class="tag-title">SolGuard AI</h3>
+              <p class="tag-line"><span class="label">Problem</span>Blind signing and mistyped addresses cost irreversible funds on Solana, and an AI agent holding signing power is unsafe.</p>
+              <p class="tag-line"><span class="label">Built</span>A plain-English Solana copilot. Gemini only drafts, Ajv checks, a devnet simulation runs, and Phantom signs. Keys never touch the app.</p>
+              <ul class="chips" aria-label="Tech stack"><li>JavaScript</li><li>Express</li><li>Vite</li><li>Solana web3.js</li><li>Gemini 2.5 Flash</li><li>Phantom</li></ul>
+              <p class="tag-links">
+                <a href="https://github.com/Biley7/solguard-ai." target="_blank" rel="noopener noreferrer">Code<span aria-hidden="true"> &rarr;</span></a>
+                <a href="https://solguard-ai-nu.vercel.app" target="_blank" rel="noopener noreferrer">Live<span aria-hidden="true"> &rarr;</span></a>
+              </p>
+            </div>
+          </article>
+        </li>
+        <li class="tag-wrap" style="--rot:1.8deg">
+          <article class="tag" aria-labelledby="tag-04">
+            <svg class="tag-string" viewBox="0 0 60 70" aria-hidden="true" focusable="false"><path d="M30 60 C20 44 8 32 16 17 C24 3 42 3 46 17 C50 30 38 46 30 60"/></svg>
+            <div class="tag-body">
+              <p class="tag-no label">No. 04</p>
+              <figure class="tag-media">
+                <img src="https://opengraph.githubassets.com/1/Biley7/stupid-code" width="1200" height="600" loading="lazy" decoding="async" alt="GitHub preview card for the Stupid Code repository">
+                <svg class="tag-fallback" viewBox="0 0 1200 600" role="img" aria-label="Stupid Code (preview unavailable)" hidden>
+                  <use href="#tag-art"/>
+                  <text x="60" y="120" class="fb-title">Stupid Code</text>
+                </svg>
+                <div class="stamp stamp--train" aria-hidden="true"><span class="stamp-top">Platform 4</span><span class="stamp-sub">Kiroween 2026</span></div>
+              </figure>
+              <h3 id="tag-04" class="tag-title">Stupid Code</h3>
+              <p class="tag-line"><span class="label">Problem</span>AI coding agents make shipping code easy and understanding it optional.</p>
+              <p class="tag-line"><span class="label">Built</span>A code-autopsy tool. It parses repos with Tree-sitter, maps the call graph and blast radius, then quizzes you in Study Mode.</p>
+              <ul class="chips" aria-label="Tech stack"><li>Python</li><li>FastAPI</li><li>Tree-sitter</li><li>React + Vite</li><li>React Flow</li><li>Gemini / Ollama</li></ul>
+              <p class="tag-links">
+                <a href="https://github.com/Biley7/stupid-code" target="_blank" rel="noopener noreferrer">Code<span aria-hidden="true"> &rarr;</span></a>
+                <a href="https://stupid-code.vercel.app" target="_blank" rel="noopener noreferrer">Live<span aria-hidden="true"> &rarr;</span></a>
+              </p>
+            </div>
+          </article>
+        </li>
+      </ol>
+      <p class="label edit-note">[EDIT] Add a year and your role to each project. [EDIT] StopBucks and SolGuard AI list their live URL in the GitHub website field, not in the README. [EDIT] AEGIS-PROCURE has no live site in its README, so its second link goes to the demo video.</p>
+    </div>
+  </section>
+
+  <!-- 5. CONTACT · station: Darjeeling -->
+  <section class="sec sec--t4" id="contact" data-rail="light" aria-labelledby="contact-title">
+    <div class="wrap grid">
+      <header class="sec-head contact-head">
+        <p class="label station">Contact · Darjeeling</p>
+        <h2 id="contact-title">Let's talk over a cup</h2>
+        <svg class="cup" viewBox="0 0 240 220" role="img" aria-label="A steaming coffee cup with a berry band and a gold star">
+          <g class="steam" fill="none" stroke-linecap="round">
+            <path class="steam-a" d="M96 84 C84 70 106 60 96 46 C88 34 101 26 97 14"/>
+            <path class="steam-b" d="M122 80 C110 64 134 54 122 38 C113 26 127 18 123 6"/>
+            <path class="steam-c" d="M148 84 C136 70 158 60 148 46 C140 34 153 26 149 14"/>
+          </g>
+          <path class="cup-handle-line" d="M184 114 C226 106 226 160 174 158" fill="none"/>
+          <path class="cup-handle" d="M184 114 C226 106 226 160 174 158" fill="none"/>
+          <ellipse class="cup-saucer" cx="120" cy="196" rx="98" ry="15"/>
+          <ellipse class="cup-saucer-in" cx="120" cy="192" rx="70" ry="9"/>
+          <clipPath id="cupClip"><path d="M54 102 H186 C186 152 168 190 120 190 C72 190 54 152 54 102 Z"/></clipPath>
+          <path class="cup-body" d="M54 102 H186 C186 152 168 190 120 190 C72 190 54 152 54 102 Z"/>
+          <rect class="cup-band" x="40" y="126" width="160" height="14" clip-path="url(#cupClip)"/>
+          <polygon class="cup-star" points="120.0,151.0 123.2,159.6 132.4,160.0 125.2,165.7 127.6,174.5 120.0,169.5 112.4,174.5 114.8,165.7 107.6,160.0 116.8,159.6"/>
+          <ellipse class="cup-rim" cx="120" cy="102" rx="66" ry="12"/>
+          <ellipse class="cup-coffee" cx="120" cy="103" rx="57" ry="8.5"/>
+        </svg>
+      </header>
+      <div class="contact-body">
+        <a class="hand-link hand-link--big" href="mailto:roybinayak18@gmail.com">roybinayak18@gmail.com</a>
+        <ul class="contact-list">
+          <li>
+            <span class="label">GitHub</span>
+            <a class="hand-link" href="https://github.com/Biley7" target="_blank" rel="noopener noreferrer">github.com/Biley7</a>
+          </li>
+          <li>
+            <span class="label">LinkedIn</span>
+            <a class="hand-link" href="https://www.linkedin.com/in/binayak-roy-494ba3414/" target="_blank" rel="noopener noreferrer">linkedin.com/in/binayak-roy-494ba3414</a>
+          </li>
+        </ul>
+      </div>
+      <div class="strip">
+        <figure class="strip-item" style="--r:2.67">
+          <img src="assets/img/kanchenjunga-darjeeling-morning.jpg" width="960" height="355" loading="lazy" decoding="async" alt="Kangchenjunga's snow peaks above a forested Darjeeling hillside and rooftops, early morning">
+          <figcaption class="label">Darjeeling, early morning</figcaption>
+        </figure>
+        <figure class="strip-item" style="--r:2.1">
+          <img src="assets/img/kanchenjunga-from-darjeeling.jpg" width="960" height="458" loading="lazy" decoding="async" alt="Close view of Kangchenjunga's snow-covered summit against a clear teal sky">
+          <figcaption class="label">Kanchenjunga, up close</figcaption>
+        </figure>
+        <figure class="strip-item" style="--r:2.57">
+          <img src="assets/img/kanchenjunga-sikkim.jpg" width="960" height="374" loading="lazy" decoding="async" alt="The Kangchenjunga range with its snow peaks under a deep blue dusk sky, seen from the Sikkim side">
+          <figcaption class="label">The range, from the Sikkim side</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <p class="footer-line">Made in Darjeeling hours before the deadline. Merry Christmas.</p>
+    <p class="label footer-meta">© <span id="year">2026</span> Binayak Roy</p>
+    <p class="credits">Photos by
+      <a href="https://commons.wikimedia.org/wiki/File:Majestic_Kanchendzonga_from_Darjeeling_early_morning.jpg" target="_blank" rel="noopener noreferrer">Satadru306</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>),
+      <a href="https://commons.wikimedia.org/wiki/File:The_Kangchenjunga_from_darjeeling.jpg" target="_blank" rel="noopener noreferrer">Istiakuddin Ahmed</a>
+      (<a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) and
+      <a href="https://commons.wikimedia.org/wiki/File:The_Kangchenjunga.jpg" target="_blank" rel="noopener noreferrer">Sudipto2cool</a>
+      (<a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>),
+      via Wikimedia Commons. Resized and cropped.</p>
+  </div>
+</footer>
+
+<audio id="theme" src="assets/audio/theme.mp3" loop preload="none"></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
